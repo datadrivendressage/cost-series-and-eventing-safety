@@ -229,7 +229,7 @@ replace grp = "low" if inlist(level, "BN", "Novice", "Training")
 replace grp = "mod" if level == "Modified"
 replace grp = "up"  if inlist(level, "Preliminary", "Intermediate", "Advanced")
 keep if grp != ""
-quietly save "$data/eventing_divisions.dta", replace
+save "$data/eventing_divisions.dta", replace
 
 * E5.1 Starters by group and year
 collapse (sum) starters, by(year grp)
@@ -255,7 +255,7 @@ list year ix_low ix_mod ix_up gap, noobs clean
 * Expect (2022 = 100, 2026): BN-Training 80, Modified 145, Preliminary+ 69.
 * Expect (gap vs 2022, log points x 100): 2013-2019 about +17 to +25; 2021 0;
 *         2023 -10.9, 2024 -7.5, 2025 -3.5, 2026 -15.4.
-quietly save "$data/eventing_levels_year.dta", replace
+save "$data/eventing_levels_year.dta", replace
 
 * E5.2 DD on log starters, 2021-2026 (2021-2022 = before)
 preserve
@@ -601,7 +601,8 @@ graph drop _all
   at the same horse trial, extra), p4_3 (USEA vs USDF/USHJA money in).
   Part 5: p5_1 (US vs other countries, horse falls), p5_2 (rider falls by level).
 ******************************************************************************/
-* escoef: after a regression with ib2022 year terms, save year b lo hi (2022 = 0)
+* escoef: after a regression with year terms that leave out 2022, save year b lo hi
+* (2022 = 0). Stops with an error if any other year was dropped.
 capture program drop escoef
 program define escoef
     args term file y0 y1
@@ -610,7 +611,12 @@ program define escoef
     forvalues y = `y0'/`y1' {
         if `y' == 2022 post `h' (`y') (0) (0) (0)
         else {
-            quietly lincom _b[`y'`term']
+            capture quietly lincom _b[`y'`term']
+            if _rc | missing(r(se)) | r(se) <= 0 {
+                display as error "escoef: year `y' was dropped or has no standard error;"
+                display as error "  the comparison year must be 2022 only. Check the regression."
+                exit 459
+            }
             post `h' (`y') (r(estimate)) (r(lb)) (r(ub))
         }
     }
@@ -620,8 +626,15 @@ end
 capture program drop esbot
 program define esbot
     args ymin ymax ystep heading xmin xmax
-    replace lo = max(lo, `ymin')
-    replace hi = min(hi, `ymax')
+    * widen the y range (in whole steps) so every 95% range is shown in full
+    quietly summarize lo
+    while r(min) < `ymin' {
+        local ymin = `ymin' - `ystep'
+    }
+    quietly summarize hi
+    while r(max) > `ymax' {
+        local ymax = `ymax' + `ystep'
+    }
     gen band = `ymax' if year >= 2023
     gen bandlo = `ymin' if year >= 2023
     twoway (rbar bandlo band year, barwidth(1) color("$TRACK") lwidth(none))                   ///
@@ -743,11 +756,12 @@ keep if inrange(year, 2014, 2026) & !missing(r) & act_prev     // competed this 
 gen byte T = inlist(prev, 3, 4)
 keep if T | prev == 2
 gen up = 100 * cond(T, r >= 5, r >= 3)
-quietly save "$data/e7_moveup_rows.dta", replace
+save "$data/e7_moveup_rows.dta", replace
 tabstat up, by(year) stat(mean)
 table year T, contents(mean up n up) format(%5.1f)
 * Expect (moved up, per 100): Training -> Prelim 25.3 (2014), 17.2 (2019), 13.7 (2022),
 *   9.9 (2023), 8.3 (2026); Novice -> Training 32.9, 29.2, 26.3, 27.2, 23.2. 32,702 rider-years.
+* T is in the model, so Stata leaves out the base year of year#c.T: ib2022 makes that 2022
 regress up T i.year ib2022.year#c.T, vce(cluster rider_id)
 escoef .year#c.T "$data/es_moveups.dta" 2014 2026
 * Expect: 2014 +4.9, 2015 +3.2, 2016-2021 between -0.2 and +1.1; 2023 -4.7 (range -9.2 to -0.3),
@@ -833,6 +847,7 @@ gen id = _n
 reshape long w, i(id) j(fall)
 drop if w == 0
 replace fall = 1000 * fall
+* up is in the model, so Stata leaves out the base year of year#c.up: ib2022 makes that 2022
 regress fall up i.year ib2022.year#c.up [fw = w], vce(cluster eid)
 escoef .year#c.up "$data/es_falls_levels.dta" 2013 2026
 * Expect: 2013-2018 between -1.8 and +1.6, 2019 +5.8, 2020 +1.2, 2021 -3.5;
@@ -1057,7 +1072,7 @@ gen fall1000 = 1000 * fall
 gen byte post = year >= 2023
 gen byte upper = inlist(level, "Preliminary", "Intermediate", "Advanced")
 gen byte TP = upper * post
-quietly save "$data/e11_riders.dta", replace
+save "$data/e11_riders.dta", replace
 * a) comparison groups
 foreach c in "BN Novice Training" "BN" "Novice" "Training" "Modified" {
     di _n as txt "Prelim & up vs: `c'"
@@ -1099,6 +1114,10 @@ di as res "Prelim & up starts per year 2018-26 (no 2020): " %6.0f `allup'/8
 local share = 410 / (`allup'/8)
 di as res "Upper bound on the MER effect: share " %4.3f `share' " x 15% newly held back x ~50 extra falls per 1,000 = " %4.2f `share'*0.15*50 " per 1,000"
 * Expect: about 0.5 per 1,000 (vs the ~4 per 1,000 I can detect and the -5 relative drop).
+* The 50 above is how often first-timers fall. Their EXTRA risk over experienced Prelim
+* riders (b: ~47-53 vs ~22) is about 25 per 1,000, which halves the bound:
+di as res "Same with the extra risk (~25 per 1,000): " %4.2f `share'*0.15*25 " per 1,000"
+* Expect: about 0.25 per 1,000. Either way far below what I can detect.
 
 /******************************************************************************
   E12  When does "after" start? 2021 (rule proposed) vs 2023 (rule in force)
@@ -1679,7 +1698,7 @@ capture mkdir "$figs"
   FOLDERS
       In raw:
         shows/   source1_YYYY.csv (2013-2025)
-                 source1_2026.csv
+                 source1b_2026.csv
                  source2_2019_2026.csv
                  source3_2024.csv, source3_2025.csv, source3_2026.csv
         xwalks/  xwalk_990_usef_usdf.csv   (copy it there from this post's
@@ -1737,7 +1756,7 @@ end
 * ---- 1.1  Source 1 (2013-2026) ------------------------------------------------
 tempfile s1 s2 s3
 local files : dir "$raw/shows" files "source1_20*.csv"
-local files `"`files' "source1_2026.csv""'
+local files `"`files' "source1b_2026.csv""'
 local first 1
 foreach f of local files {
     quietly import delimited using `"$raw/shows/`f'"', clear varnames(1) case(lower) ///
@@ -1752,8 +1771,8 @@ foreach f of local files {
     quietly save `s1', replace
     local first 0
 }
-gen src   = "h"
-gen show  = "h" + show_id + "_" + show_start
+gen src   = "1"
+gen show  = "1" + show_id + "_" + show_start
 gen sname = show_name
 gen date  = date(show_start, "YMD")
 gen pct   = real(subinstr(total_pct, "%", "", .))
@@ -1763,8 +1782,8 @@ quietly save `s1', replace
 * ---- 1.2  Source 2 (2019-2026) ------------------------------------------------
 quietly import delimited using "$raw/shows/source2_2019_2026.csv", clear ///
     varnames(1) case(lower) stringcols(_all) encoding(utf-8) bindquote(strict) maxquotedrows(unlimited)
-gen src   = "s"
-gen show  = "s" + show_id + "_" + year
+gen src   = "2"
+gen show  = "2" + show_id + "_" + year
 gen sname = show_name
 gen date  = date(class_date, "MDY")
 gen pct   = real(total)
@@ -1785,13 +1804,13 @@ local first 1
 foreach f of local f3 {
     quietly import delimited using "$raw/shows/`f'", clear ///
         varnames(1) case(lower) stringcols(_all) encoding(utf-8) bindquote(strict) maxquotedrows(unlimited)
-    keep source3_show_id show_name date total class_name rider horse judge_e judge_h judge_c judge_m judge_b
+    keep show_id show_name date total class_name rider horse judge_e judge_h judge_c judge_m judge_b
     if !`first' append using `s3'
     quietly save `s3', replace
     local first 0
 }
-gen src   = "f"
-gen show  = "f" + source3_show_id
+gen src   = "3"
+gen show  = "3" + show_id
 gen sname = show_name
 gen date2 = date(date, "YMD")
 drop date
@@ -1894,7 +1913,7 @@ program define buildmoves
         keep rk D mer n_new n_old med_old
         gen U = `U'
         append using `moves'
-        save `moves', replace
+        quietly save `moves', replace
         }
     }
     use `moves', clear
@@ -1932,19 +1951,27 @@ gen byte nomer = !mer
 gen byte seen  = n_old >= 10
 tabstat nomer, by(U) stat(n mean) format(%6.3f)
 tabstat nomer if seen, by(U) stat(n mean) format(%6.3f)
-* Expect: all 85% / 81% / 85%; seen well 44% (277) / 49% (298) / 53% (158);
-*         seen well, all levels: 733 riders, 48% without the MER.
+* Expect: all 85% / 80% / 84%; seen well 46% (335) / 47% (345) / 51% (206);
+*         seen well, all levels: 886 riders, 47.4% without the MER.
 gen byte band = cond(med_old < 60, 1, cond(med_old < 63, 2, 3)) if !missing(med_old)
 label define band 1 "under 60" 2 "60 to 63" 3 "63+", replace
 label values band band
 tab band mer if seen, column nofreq
-* Expect (seen well): with the MER 4% / 35% / 61%; without 46% / 45% / 8%.
+* Expect (seen well): with the MER 3% / 33% / 63%; without 45% / 45% / 10%.
+* Kept for sections K and F.10 (computed here, not typed in):
+quietly summarize nomer if seen
+global SEEN = r(mean)                     // share without the MER, riders seen well (~.474)
+quietly count if seen & !mer & band == 2
+local near = r(N)
+quietly count if seen & !mer & !missing(band)
+global NEAR = `near' / r(N)               // of those, share typically at 60-63 (~.448)
+display "seen well without the MER: " %5.3f $SEEN "; of them typically at 60-63: " %5.3f $NEAR
 quietly save "$data/marginal.dta", replace
 
 * J.2 How much of the shows do these data cover, and does it change the answer?
 * Shows in these data by competition year vs licensed dressage competitions held
 * (xwalk_competitions_per_year.csv, see FOLDERS).
-* Expect: 2016-20 13-19%, 2021-22 24-26%, 2023 38%, 2024 77%, 2025 77% (551 of 717).
+* Expect: 2016-20 13-19%, 2021-22 24-26%, 2023 82%, 2024 82%, 2025 77% (551 of 717).
 use "$data/rides.dta", clear
 bysort cy show: keep if _n == 1
 collapse (count) shows_data = ride, by(cy)
@@ -1958,7 +1985,7 @@ list cy shows_data held pct_covered if inrange(cy, 2013, 2026), noobs sep(0)
 
 * J.3 Riders seen well, by move-up year. If missing shows drove the number, it
 * would fall as coverage grows. It doesn't.
-* Expect: 2015-20 43% (152), 2021-23 46% (182), 2024-26 50% (399).
+* Expect: 2015-20 43% (152), 2021-23 46% (209), 2024-26 49% (525).
 use "$data/marginal.dta", clear
 keep if seen
 gen grp = cond(cy <= 2020, 1, cond(cy <= 2023, 2, 3))
@@ -1969,7 +1996,7 @@ tabstat nomer, by(grp) stat(n mean) format(%6.3f)
 * J.4 Throw away half the shows at random and redo everything (10 draws).
 * Seeing half as much pushes the riders-seen-well number up by about 6 points,
 * so with every show it would likely be a bit lower than ours: about 4 in 10.
-* Expect (draws differ from Python's): seen well about 51% (44-56), all about 90%.
+* Expect (draws differ from Python's): seen well about 51% (48-56), all about 89%.
 set seed 20261218
 matrix H = J(10, 2, .)
 forvalues k = 1/10 {
@@ -1999,14 +2026,14 @@ matrix list H, format(%5.1f)
 ******************************************************************************/
 * Show key = source + show name without years, numbers, roman numerals, "and".
 * C.1 rider x show x year (2014-2025), only shows held again the next year.
-* Expect: 64,566 rider-show-years. Showed again next year (same show / any show):
-*   under 58 24.6/57.4  58-60 27.1/61.3  60-62 27.6/64.1  62-64 30.8/67.0
-*   64-66 33.1/70.3  66+ 35.6/74.7
+* Expect: 69,844 rider-show-years. Showed again next year (same show / any show):
+*   under 58 24.2/58.1  58-60 26.7/61.7  60-62 27.1/64.7  62-64 30.4/67.7
+*   64-66 32.6/71.0  66+ 35.0/75.3
 * C.2 same rider, same year, 2+ such shows: back to the show where they scored
-*   2+ points below their own average 33.5%, about the same 34.7%, 2+ above 34.5%.
-* C.3 same rider, different years (riders with 3+ years, 2014-2025; 31,377
+*   2+ points below their own average 32.5%, about the same 34.2%, 2+ above 34.3%.
+* C.3 same rider, different years (riders with 3+ years, 2014-2025; 35,196
 *   rider-years): showed again next year after a worse year (2+ points below
-*   own average) 59.6%, usual year 70.8%, better year 71.8%.
+*   own average) 60.6%, usual year 72.9%, better year 73.4%.
 use "$data/rides.dta", clear
 keep if !missing(lvn) & inrange(cy, 2013, 2026)
 gen sk = ustrlower(sname)
@@ -2087,11 +2114,11 @@ quietly save "$data/retain_year.dta", replace
 * any class) in their first year up = what is at stake if they stop showing.
 * Riders held back who keep showing at the lower level are NOT lost entries.
 * "Like a bad year" = extra share who don't show the next year after a worse
-* year than usual (C.3: 70.8% - 59.6% = 11.1 points; the post rounds to about 11 in 100).
+* year than usual (C.3: 72.9% - 60.6% = 12.3 points; the post rounds to about 12 in 100).
 * Show fees per test: $145 = $55 class fee + half of $180 per show (2 tests per
 * show), the 2026 prices from the "What does it cost to show?" post (costtoshow).
-* Expect: 812 riders; 7,891 tests in their first year up; 68,872 tests in all
-*   in 2025. Like a bad year: 11.1% quit -> 879 tests, 1.3% of all, about $127k
+* Expect: 811 riders; 7,646 tests in their first year up; 68,872 tests in all
+*   in 2025. Like a bad year: 12.3% quit -> 939 tests, 1.4% of all, about $136k
 *   in show fees (riders in these data only).
 use "$data/retain_year.dta", clear
 collapse (mean) nxt, by(db)
@@ -2142,10 +2169,10 @@ quietly save "$data/scenario.dta", replace
 * data (about 84%) is too high: we miss shows where riders earned their MER.
 * Per rider who stops: their first-year tests here (5,538 / 580 = 9.5) x $145 show
 * fees; USDF dues $100; USEF dues $100 + $25 drug fee per show (about 2 tests a show).
-* Expect: 978 riders moving up here, about 1,218 nationally (x1.25); without the MER
-*   about 326 (USEF) / 487 / 581 (ours, 47.7%). Per rider who stops: 9.7 tests, about $1,409
-*   in show fees, $100 USDF, about $221 USEF. 11.4% stop: 37-66 riders, $52-93k show
-*   fees, $4-7k USDF, $8-15k USEF. 50% stop: 163-291 riders, $230-409k, $16-29k, $36-64k.
+* Expect: 985 riders moving up here, about 1,227 nationally (x1.25); without the MER
+*   about 329 (USEF) / 491 / 582 (ours, 47.4%, section J). Per rider who stops: 9.4 tests, about $1,367
+*   in show fees, $100 USDF, about $218 USEF. 12.3% stop (bad-year quit rate, C.3): 40-72 riders,
+*   $55-98k show fees, $4.0-7.2k USDF, $8.8-15.6k USEF. 50% stop: 164-291 riders, $225-398k, $16-29k, $36-63k.
 quietly import delimited using "$raw/xwalks/xwalk_usdf_members_rides.csv", clear varnames(1) case(lower)
 quietly summarize value if measure == "rides" & year == 2019
 local nat = r(mean)
@@ -2161,6 +2188,7 @@ use "$data/scenario.dta", clear
 local tests_per = entries_nomer_all[1] / riders_nomer[1]
 local fee_r  = `tests_per' * fee_per_ride[1]
 local usef_r = 100 + 25 * `tests_per' / 2
+global QBAD = q_bad[1]                 // bad-year quit rate (C.3), used below and in F.10
 display "riders moving up 2025: " `up_here' " here, " %6.0fc `up_nat' " nationally (scale x" %4.2f `scale' ")"
 display "per rider who stops: tests " %4.1f `tests_per' ", show fees $" %6.0fc `fee_r' ", USDF $100, USEF $" %4.0f `usef_r'
 preserve
@@ -2176,11 +2204,11 @@ clear
 input str6 end share
 "USEF"  .268
 "middle" .40
-"ours"  .477
+"ours"  $SEEN
 end
 gen affected = share * `up_nat'
 expand 4
-bysort end: gen stop = cond(_n == 1, .05, cond(_n == 2, .114, cond(_n == 3, .25, .50)))
+bysort end: gen double stop = cond(_n == 1, .05, cond(_n == 2, $QBAD / 100, cond(_n == 3, .25, .50)))
 gen riders   = affected * stop
 gen showfees = riders * `fee_r'
 gen usdf     = riders * 100
@@ -2189,12 +2217,12 @@ format affected riders %6.0fc
 format showfees usdf usef %10.0fc
 sort stop share
 list end affected stop riders showfees usdf usef, noobs sepby(stop) abbrev(10)
-* Chasing (upper bound): riders typically at 60-63 (44% of those without the MER)
+* Chasing (upper bound): riders typically at 60-63 ($NEAR, about 45% of those without the MER)
 * ride about 5 extra shows (2 tests, $180 + 2 x $55 = $290 a show).
-gen chase = affected * .44 * 5 * 290 if stop == .05
+gen chase = affected * $NEAR * 5 * 290 if stop == .05
 format chase %10.0fc
 list end chase if stop == .05, noobs
-* Expect chase: about $208k (USEF) to $371k (ours).
+* Expect chase: about $213k (USEF) to $378k (ours).
 
 global BG    "246 243 235"
 global INK   "36 43 38"
@@ -2281,12 +2309,12 @@ graph drop _all
 
 * ---- F.10  Marginal riders chart 3: could USDF and USEF gain or lose? (band, section K) ----
 * Net change per year = chasing gain - loss from riders who stop. Chase: riders at 60-63
-* (44% of those without the MER) ride 5 extra shows (10 tests): show fees 5 x $290;
+* ($NEAR, about 45% of those without the MER) ride 5 extra shows (10 tests): show fees 5 x $290;
 * USEF drug fee 5 x $25 + USDF test fee 10 x (USDF competitions revenue FY2026 / rides).
-* Stop: show fees $1,409; USDF + USEF dues $200 + drug fee + USDF test fees (about $347).
-* Expect at 11% stop, ours (USEF): nobody chases -90k (-51k) show fees, -22k (-12k)
-*   USDF+USEF; riders chase +281k (+158k), +16k (+9k). At 50% stop, nobody chases:
-*   USDF+USEF -101k (-57k).
+* Stop: show fees $1,367; USDF + USEF dues $200 + drug fee + USDF test fees (about $342).
+* Expect at 11% stop, ours (USEF): nobody chases -88k (-49k) show fees, -22k (-12k)
+*   USDF+USEF; riders chase +290k (+164k), +17k (+10k). At 50% stop, nobody chases:
+*   USDF+USEF -99k (-56k).
 use "$data/hit_band.dta", clear
 local up = up_nat[1]
 local tp = tests_per[1]
@@ -2298,14 +2326,18 @@ local l_org = 200 + 25 * `tp' / 2 + `usdf_t' * `tp'
 local g_fee = 5 * 290
 local g_org = 5 * 25 + 10 * `usdf_t'
 display "per rider who stops: show fees $" %6.0f `l_fee' ", USDF+USEF $" %5.0f `l_org' "; per rider who chases: $" %6.0f `g_fee' ", $" %5.0f `g_org'
+* numbers for the chart note, from the data
+local seenp = strtrim(string(100 * $SEEN, "%3.0f"))
+local upr   = strtrim(string(round(`up', 10), "%6.0fc"))
+local tpd   = strtrim(string(`tp', "%4.1f"))
 clear
 set obs 51
 gen q = (_n - 1) / 100
 gen x = 100 * q
 foreach v in fee org {
     foreach c in 0 1 {
-        gen `v'`c'_lo = (`c' * .44 * .268 * `up' * `g_`v'' - q * .268 * `up' * `l_`v'') / 1000
-        gen `v'`c'_hi = (`c' * .44 * .477 * `up' * `g_`v'' - q * .477 * `up' * `l_`v'') / 1000
+        gen `v'`c'_lo = (`c' * $NEAR * .268 * `up' * `g_`v'' - q * .268 * `up' * `l_`v'') / 1000
+        gen `v'`c'_hi = (`c' * $NEAR * $SEEN * `up' * `g_`v'' - q * $SEEN * `up' * `l_`v'') / 1000
     }
 }
 list x fee0_lo fee0_hi fee1_lo fee1_hi org0_lo org0_hi org1_lo org1_hi if inlist(x, 11, 50), noobs
@@ -2326,7 +2358,7 @@ foreach v in fee org {
            (rarea `v'1_lo `v'1_hi x, color("$GREEN%25") lwidth(none))                       ///
            (line `v'1_hi x, lcolor("$GREEN") lwidth(medthick))                              ///
            (line `v'1_lo x, lcolor("$GREEN") lwidth(medthick) lpattern(dash)),              ///
-        yline(0, lcolor("$INK")) xline(11.4, lcolor("$GREY") lpattern(dot))                 ///
+        yline(0, lcolor("$INK")) xline($QBAD, lcolor("$GREY") lpattern(dot))                 ///
         ylabel(`yl', angle(0) glcolor("$GRID") labcolor("$GREY") noticks)                   ///
         yscale(range(`yr') lcolor(none)) ytitle("Change per year (\$ thousands)", color("$GREY") size(small)) ///
         xlabel(0 "0%" 10 "10%" 20 "20%" 30 "30%" 40 "40%" 50 "50%", labcolor("$GREY") noticks nogrid) ///
@@ -2338,8 +2370,8 @@ foreach v in fee org {
 graph combine fee org, cols(2) imargin(small)                                               ///
     title(`"{fontface "Lora":Could USDF and USEF gain or lose?}"', size(vlarge) color("$INK") pos(11) justification(left) span) ///
     subtitle("Change in money each year, depending on what riders moving up without the MER do", size(medium) color("$GREY") pos(11) justification(left) span) ///
-    note("Band: low end = USEF's own share of riders without the MER (27%), high end = mine (48%), of about 1,220 riders moving up nationally in 2025." ///
-         "Stop: about 9.5 tests at \$145, USDF + USEF dues \$200, \$25 USEF drug fee per show. Chase: riders at 60-63 ride 5 extra shows (\$290 each). One year's riders only.", size(vsmall) color("$GREY") pos(7) span) ///
+    note("Band: low end = USEF's own share of riders without the MER (27%), high end = mine (`seenp'%), of about `upr' riders moving up nationally in 2025." ///
+         "Stop: about `tpd' tests at \$145, USDF + USEF dues \$200, \$25 USEF drug fee per show. Chase: riders at 60-63 ride 5 extra shows (\$290 each). One year's riders only.", size(vsmall) color("$GREY") pos(7) span) ///
     caption(`"{fontface "Lora":Depending on what riders do, USDF and USEF could gain or lose, but only up to about \$0.1M a year.}"', size(medium) color("$TERRA") pos(7) span) ///
     graphregion(color("$BG")) xsize(12.8) ysize(7.2)
 quietly graph export "$figs/3_how_big_the_hit.png", replace width(1920)
@@ -2380,7 +2412,7 @@ if "$syncout" != "" {
     local stamp = string(date(c(current_date), "DMY"), "%tdCCYYNNDD")
     local dest "$syncout/${post}_`stamp'"
     local nfail 0
-    foreach sub in "logs" "p45_eventing/data" "p45_eventing/figures" "p67_money/data" "p67_money/figures" "p8_marginal/data" "p8_marginal/figures" {
+    foreach sub in "logs" "p45_eventing/figures" "p67_money/figures" "p8_marginal/figures" {
         quietly mkdirp `"`dest'/`sub'"'
         local files : dir "$outdir/`sub'" files "*"
         foreach f of local files {
