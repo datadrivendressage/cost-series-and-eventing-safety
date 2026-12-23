@@ -10,26 +10,37 @@ Code, log and charts behind Parts 4-8 of the MER series on [datadrivendressage](
 
 Files:
 - `mer_parts4_8_public.do`: the Stata code for all five posts, one PART per post
-- `mer_parts4_8_public.log`: the output it produced (latest run, December 23, 2026)
-- `mer_parts4_8_public_original.log`: the output from the original run (December 19, 2026), before the changes below
+- `mer_parts4_8_public.log`: the latest output (second update, December 23, 2026)
+- `mer_parts4_8_public_update1.log`: the output from the first update (December 19, 2026)
+- `mer_parts4_8_public_original.log`: the original output (December 18, 2026)
 - `figures/`: the charts in the posts
 
 Data: public tax filings (Form 990) for USEF, USDF, USEA, USHJA and the Arabian Horse Association; published member, competition and eventing statistics; USEA's public results pages; and publicly posted results from select recognized dressage shows. The raw data is not shared here, so the log shows the full output behind the posts.
 
-## Changes after the initial post
+## Changes since the code was first posted here
 
-**December 23, 2026.** I made changes after the initial post, based on reader feedback. Both logs are posted so you can compare them. The code that goes with the original log is [here](https://github.com/datadrivendressage/mer-series-parts-4-8/blob/9589e08a31795a402969c08802c85009aa5c9a06/mer_parts4_8_public.do).
+I updated the numbers twice, based on reader feedback and more show results. All three logs are posted so you can compare them.
 
-Almost all of the changes are in Part 8:
-- **More show results.** One of the three sources now goes back to 2019 (before, it started in 2024). That is about 659,000 tests, up from about 463,000.
+| Version | Dressage tests | Moved up without the MER* | Log | Code |
+|---|---|---|---|---|
+| Original, December 18, 2026 | about 422,000 | 48% | [log](mer_parts4_8_public_original.log) | [code](https://github.com/datadrivendressage/mer-series-parts-4-8/blob/0a26636b696fe4e75db926d189538e4ace242277/mer_parts4_8_public.do) |
+| First update, December 19, 2026 | about 463,000 | 47% | [log](mer_parts4_8_public_update1.log) | [code](https://github.com/datadrivendressage/mer-series-parts-4-8/blob/9589e08a31795a402969c08802c85009aa5c9a06/mer_parts4_8_public.do) |
+| Second update, December 23, 2026 | about 659,000 | 46% | [log](mer_parts4_8_public.log) | [code](mer_parts4_8_public.do) |
+
+*Riders with 10 or more tests at the level below, moving up to Third, Fourth or PSG.
+
+**First update (December 19)**
+- **Parts 4-5:** fixed the comparison year in the year-by-year charts for US vs. other countries and USEA vs. the other groups. They now compare with 2022, the year before eventing's new MERs, as they were meant to. The original log compared with the last year instead.
+- **Parts 4-5:** the log now includes the extra checks (sections E10 to E12).
+- **Part 8:** more show results.
+
+**Second update (December 23)**, almost all in Part 8
+- **More show results.** One of the three sources now goes back to 2019 (before, it started in 2024).
 - **Riders already at the level.** Added riders already showing at Third, Fourth or PSG, not just riders moving up.
 - **Regional Championships.** Added how many riders at regionals don't have the MER.
 - **FEI levels and a more generous version of the MER.** Added both to the first chart.
 - **National totals.** Now scaled to USDF's published number of rides for 2025 (before, 2019).
-
-The main Part 8 number barely moved: among riders with 10 or more tests at the level below, 46% moved up without the MER (47% in the original log).
-
-Parts 4-7 are the same, apart from very small differences in one Part 5 check (falls for riders new to Preliminary).
+- **Parts 4-7** are the same, apart from very small differences in one Part 5 check (falls for riders new to Preliminary).
 
 ## Disclaimer
 
