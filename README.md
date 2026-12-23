@@ -1,6 +1,6 @@
-# The MER series, Parts 4-8
+# Cost series and eventing safety
 
-Code, log and charts behind Parts 4-8 of the MER series on [datadrivendressage](https://datadrivendressage.substack.com). Parts 1-3 and the other posts are in [datadrivendressage-analysis](https://github.com/datadrivendressage/datadrivendressage-analysis).
+Code, logs and charts behind the cost series and the eventing safety posts on [datadrivendressage](https://datadrivendressage.substack.com). This used to be called the MER series, Parts 4-8, and the code still uses those part numbers. The other posts are in [datadrivendressage-analysis](https://github.com/datadrivendressage/datadrivendressage-analysis).
 
 | Part | Post | Section of the do-file |
 |---|---|---|
@@ -23,8 +23,8 @@ I updated the numbers twice, based on reader feedback and more show results. All
 
 | Version | Dressage tests | Moved up without the MER* | Log | Code |
 |---|---|---|---|---|
-| Original, December 18, 2026 | about 422,000 | 48% | [log](mer_parts4_8_public_original.log) | [code](https://github.com/datadrivendressage/mer-series-parts-4-8/blob/0a26636b696fe4e75db926d189538e4ace242277/mer_parts4_8_public.do) |
-| First update, December 19, 2026 | about 463,000 | 47% | [log](mer_parts4_8_public_update1.log) | [code](https://github.com/datadrivendressage/mer-series-parts-4-8/blob/9589e08a31795a402969c08802c85009aa5c9a06/mer_parts4_8_public.do) |
+| Original, December 18, 2026 | about 422,000 | 48% | [log](mer_parts4_8_public_original.log) | [code](https://github.com/datadrivendressage/cost-series-and-eventing-safety/blob/0a26636b696fe4e75db926d189538e4ace242277/mer_parts4_8_public.do) |
+| First update, December 19, 2026 | about 463,000 | 47% | [log](mer_parts4_8_public_update1.log) | [code](https://github.com/datadrivendressage/cost-series-and-eventing-safety/blob/9589e08a31795a402969c08802c85009aa5c9a06/mer_parts4_8_public.do) |
 | Second update, December 23, 2026 | about 659,000 | 46% | [log](mer_parts4_8_public.log) | [code](mer_parts4_8_public.do) |
 
 *Riders with 10 or more tests at the level below, moving up to Third, Fourth or PSG.
