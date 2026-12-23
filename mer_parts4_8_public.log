@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  ./output/merparts4to8/logs/mer_parts4_8.log
   log type:  text
- opened on:  19 Dec 2026, 14:10:55
+ opened on:  23 Dec 2026, 06:48:14
 
 . 
 . /******************************************************************************
@@ -363,20 +363,20 @@ margin  2022 as the before year  treated USHJA:    2.924
   +---------------------------+
   |   org   season        idx |
   |---------------------------|
-  |  USDF     2023   110.1194 |
-  |  USDF     2021   117.5672 |
   |  USDF     2022   116.4149 |
+  |  USDF     2023   110.1194 |
   |  USDF     2024   109.4051 |
+  |  USDF     2021   117.5672 |
   |---------------------------|
-  |  USEA     2023   82.06944 |
   |  USEA     2024   89.92151 |
   |  USEA     2021   102.1065 |
+  |  USEA     2023   82.06944 |
   |  USEA     2022   88.08482 |
   |---------------------------|
   | USHJA     2024   116.4039 |
-  | USHJA     2022   110.2068 |
-  | USHJA     2023   120.1833 |
   | USHJA     2021   111.6559 |
+  | USHJA     2023   120.1833 |
+  | USHJA     2022   110.2068 |
   +---------------------------+
 
 . * Expect, 2019 = 100: USEA 88 (2022), 82 (2023), 90 (2024); USDF 116, 110, 109;
@@ -3114,8 +3114,6 @@ ln(starters) |          1  (exposure)
 . gen byte TP = upper * post
 
 . save "$data/e11_riders.dta", replace
-(note: file ./output/merparts4to8/p45_eventing/data/e11_riders.dta not
->  found)
 file ./output/merparts4to8/p45_eventing/data/e11_riders.dta saved
 
 . * a) comparison groups
@@ -3237,19 +3235,19 @@ Intermediate | 27.7  23.4
      2018 |   22    47
           | 5511   657
           | 
-     2019 |   29    54
+     2019 |   29    52
           | 5371   686
           | 
      2021 |   22    17
           | 4447   415
           | 
-     2022 |   23    36
+     2022 |   23    34
           | 3731   414
           | 
      2023 |   21    55
           | 3336   292
           | 
-     2024 |   21    49
+     2024 |   22    46
           | 3228   326
           | 
      2025 |   23    43
@@ -3267,29 +3265,29 @@ Intermediate | 27.7  23.4
 . regress fall1000 new NP i.year, vce(cluster eid)
 
 Linear regression                               Number of obs     =     34,391
-                                                F(9, 1456)        =       5.40
+                                                F(9, 1456)        =       5.10
                                                 Prob > F          =     0.0000
-                                                R-squared         =     0.0023
-                                                Root MSE          =     155.99
+                                                R-squared         =     0.0022
+                                                Root MSE          =        156
 
                                 (Std. Err. adjusted for 1,457 clusters in eid)
 ------------------------------------------------------------------------------
              |               Robust
     fall1000 |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
 -------------+----------------------------------------------------------------
-         new |   16.99183    4.39185     3.87   0.000     8.376805    25.60687
-          NP |   14.27115   8.123475     1.76   0.079     -1.66382    30.20611
+         new |    15.9649   4.374829     3.65   0.000     7.383264    24.54654
+          NP |   14.31299   8.090834     1.77   0.077    -1.557951    30.18392
              |
         year |
-       2019  |    6.77889   3.059539     2.22   0.027     .7773145    12.78047
-       2021  |  -3.055497    3.04413    -1.00   0.316    -9.026846    2.915852
-       2022  |   -.567201    3.40472    -0.17   0.868    -7.245881    6.111479
-       2023  |   -1.53157   3.388296    -0.45   0.651    -8.178032    5.114893
-       2024  |  -1.946485   3.307539    -0.59   0.556    -8.434537    4.541567
-       2025  |  -.9006803   3.503807    -0.26   0.797    -7.773729    5.972368
-       2026  |  -4.004362   3.832785    -1.04   0.296    -11.52273    3.514009
+       2019  |   6.785812   3.059454     2.22   0.027     .7844039    12.78722
+       2021  |  -3.077229   3.044566    -1.01   0.312    -9.049433    2.894975
+       2022  |  -.5740179   3.404622    -0.17   0.866    -7.252506    6.104471
+       2023  |  -1.561671   3.388857    -0.46   0.645    -8.209235    5.085894
+       2024  |  -1.965511   3.318158    -0.59   0.554    -8.474392    4.543369
+       2025  |  -.9250357   3.504205    -0.26   0.792    -7.798866    5.948795
+       2026  |  -4.037776   3.833062    -1.05   0.292    -11.55669    3.481137
              |
-       _cons |   22.99552   2.151579    10.69   0.000     18.77499    27.21605
+       _cons |   23.10491   2.151551    10.74   0.000     18.88444    27.32538
 ------------------------------------------------------------------------------
 
 . * Expect: NP +14.3 (se 8.1), not significant.
@@ -3703,6 +3701,8 @@ Linear regression                               Number of obs     =    458,984
   | usdf_business_members   2024     314 |
   |                 rides   2018   86503 |
   |                 rides   2019   85784 |
+  |                 rides   2024   79108 |
+  |                 rides   2025   73940 |
   +--------------------------------------+
 
 . quietly summarize value if measure == "usdf_members" & year == 2018
@@ -4814,7 +4814,7 @@ variable amount was long now double
 >         shows/   source1_YYYY.csv (2013-2025)
 >                  source1b_2026.csv
 >                  source2_2019_2026.csv
->                  source3_2024.csv, source3_2025.csv, source3_2026.csv
+>                  source3_2019.csv ... source3_2026.csv (one per calendar year)
 >         xwalks/  xwalk_990_usef_usdf.csv   (copy it there from this post's
 >                  raw_xwalks folder: revenue, spending and net assets by
 >                  fiscal year, typed from the public Form 990 filings)
@@ -4822,8 +4822,8 @@ variable amount was long now double
 >                  xwalk_usdf_dues_990.csv, xwalk_usef_program_revenue_990.csv,
 >                  xwalk_990_revenue_lines.csv
 >                  (same folder; published counts of shows held, members, rides)
->         gold and silver medals - 8 years/   medalist score files (*.csv)
->         judge scores/  USDF_Judges_MERs (7).xlsx (sheet "USEF FAQ rule")
+>         medalists/   medalist score files
+>         judges/      judge score file
 >       In outroot (NOT the synced root):
 >         output/followthemoney/    this do-file's own folder (made by the file):
 >           data/       rides.dta, moves.dta, share.dta, retain_show.dta,
@@ -5002,8 +5002,7 @@ variable amount was long now double
 
 . 
 . * ---- 1.2  Source 2 (2019-2026) ------------------------------------------------
-. quietly import delimited using "$raw/shows/source2_2019_2026.csv", clea
-> r ///
+. quietly import delimited using "$raw/shows/source2_2019_2026.csv", clear ///
 >     varnames(1) case(lower) stringcols(_all) encoding(utf-8) bindquote(strict) maxquoted
 > rows(unlimited)
 
@@ -5036,7 +5035,8 @@ variable amount was long now double
 . quietly save `s2', replace
 
 . 
-. * ---- 1.3  Source 3 (calendar years 2024-2026, one file per year) ---------------
+. * ---- 1.3  Source 3 (calendar years 2019-2026, one file per year) ---------------
+. * A few rows have a missing or 1900-01-01 date: use the show's start date there.
 . local f3 : dir "$raw/shows" files "source3_20*.csv"
 
 . local first 1
@@ -5045,24 +5045,44 @@ variable amount was long now double
   2.     quietly import delimited using "$raw/shows/`f'", clear ///
 >         varnames(1) case(lower) stringcols(_all) encoding(utf-8) bindquote(strict) maxqu
 > otedrows(unlimited)
-  3.     keep show_id show_name date total class_name rider horse judge_e judge_h judge
-> _c judge_m judge_b
+  3.     keep show_id show_name date show_start total class_name rider horse judge_e ju
+> dge_h judge_c judge_m judge_b
   4.     if !`first' append using `s3'
   5.     quietly save `s3', replace
   6.     local first 0
   7. }
+(note: variable judge_c was str23, now str30 to accommodate using data's values)
+(note: variable judge_c was str29, now str30 to accommodate using data's values)
+(note: variable show_name was str49, now str50 to accommodate using data's values)
+(note: variable judge_e was str22, now str23 to accommodate using data's values)
+(note: variable judge_h was str22, now str23 to accommodate using data's values)
+(note: variable judge_c was str28, now str30 to accommodate using data's values)
+(note: variable judge_m was str22, now str23 to accommodate using data's values)
+(note: variable judge_b was str22, now str23 to accommodate using data's values)
+(note: variable rider was str33, now str37 to accommodate using data's values)
+(note: variable judge_e was str19, now str23 to accommodate using data's values)
+(note: variable judge_h was str15, now str23 to accommodate using data's values)
+(note: variable judge_c was str27, now str30 to accommodate using data's values)
+(note: variable judge_m was str15, now str23 to accommodate using data's values)
+(note: variable judge_b was str17, now str23 to accommodate using data's values)
+(note: variable total was str6, now str7 to accommodate using data's values)
 (note: variable show_name was str48, now str50 to accommodate using data's values)
 (note: variable horse was str37, now str43 to accommodate using data's values)
-(note: variable judge_h was str10, now str15 to accommodate using data's values)
-(note: variable judge_m was str14, now str15 to accommodate using data's values)
-(note: variable judge_b was str15, now str17 to accommodate using data's values)
+(note: variable judge_e was str19, now str23 to accommodate using data's values)
+(note: variable judge_h was str10, now str23 to accommodate using data's values)
+(note: variable judge_c was str29, now str30 to accommodate using data's values)
+(note: variable judge_m was str14, now str23 to accommodate using data's values)
+(note: variable judge_b was str15, now str23 to accommodate using data's values)
+(note: variable total was str6, now str7 to accommodate using data's values)
 (note: variable show_name was str49, now str50 to accommodate using data's values)
 (note: variable rider was str32, now str37 to accommodate using data's values)
 (note: variable horse was str41, now str43 to accommodate using data's values)
-(note: variable judge_c was str24, now str29 to accommodate using data's values)
+(note: variable judge_c was str24, now str30 to accommodate using data's values)
+(note: variable total was str6, now str7 to accommodate using data's values)
 (note: variable rider was str31, now str37 to accommodate using data's values)
 (note: variable horse was str31, now str43 to accommodate using data's values)
-(note: variable judge_c was str25, now str29 to accommodate using data's values)
+(note: variable judge_c was str25, now str30 to accommodate using data's values)
+(note: variable total was str6, now str7 to accommodate using data's values)
 
 . gen src   = "3"
 
@@ -5072,12 +5092,15 @@ variable amount was long now double
 
 . gen date2 = date(date, "YMD")
 
-. drop date
+. replace date2 = date(show_start, "YMD") if missing(date2) | year(date2) < 1990
+(192 real changes made)
+
+. drop date show_start
 
 . rename date2 date
 
 . gen pct   = real(total)
-(21,031 missing values generated)
+(56,079 missing values generated)
 
 . local k 1
 
@@ -5089,8 +5112,8 @@ variable amount was long now double
 . forvalues i = 6/7 {
   2.     gen j`i' = ""
   3. }
-(142,676 missing values generated)
-(142,676 missing values generated)
+(374,319 missing values generated)
+(374,319 missing values generated)
 
 . keep src show sname date class_name rider horse pct j?
 
@@ -5107,12 +5130,12 @@ variable amount was long now double
 . format date %td
 
 . normname rk rider
-(63 missing values generated)
+(68 missing values generated)
 
 . normname cx class_name
 
 . keep if !missing(date) & rk != "" & inrange(pct, 30, 90)
-(114,037 observations deleted)
+(149,180 observations deleted)
 
 . foreach v of varlist j? {
   2.     replace `v' = strtrim(`v')
@@ -5128,34 +5151,34 @@ variable amount was long now double
 . egen nj = rownonmiss(j?), strok
 
 . gen judge1 = ""
-(466,512 missing values generated)
+(663,012 missing values generated)
 
 . foreach v of varlist j? {
   2.     replace judge1 = `v' if judge1 == "" & `v' != ""
   3. }
 variable judge1 was str1 now str68
-(299,637 real changes made)
-(54,055 real changes made)
-(111,850 real changes made)
+(313,393 real changes made)
+(56,056 real changes made)
+(292,593 real changes made)
 (1 real change made)
 (0 real changes made)
 (0 real changes made)
 (0 real changes made)
 
 . gen lvn = .
-(466,512 missing values generated)
+(663,012 missing values generated)
 
 . gen s1 = ustrregexs(1) if ustrregexm(cx, "\b(training|first|second|third|fourth)(?: leve
 > l)?,?\s*(?:-\s*)?(?:test\s*)?([0-9])\b")
-(190,535 missing values generated)
+(272,723 missing values generated)
 
 . gen s2 = ustrregexs(2) if ustrregexm(cx, "\b(training|first|second|third|fourth)(?: leve
 > l)?,?\s*(?:-\s*)?(?:test\s*)?([0-9])\b")
-(190,535 missing values generated)
+(272,723 missing values generated)
 
 . replace s1 = ustrregexs(1) if s1 == "" & ustrregexm(cx, "(training|first|second|third|fo
 > urth) level")
-(36,964 real changes made)
+(49,419 real changes made)
 
 . local i 0
 
@@ -5163,14 +5186,14 @@ variable judge1 was str1 now str68
   2.     replace lvn = `i' if s1 == "`L'"
   3.     local ++i
   4. }
-(84,017 real changes made)
-(89,508 real changes made)
-(52,791 real changes made)
-(55,500 real changes made)
-(31,125 real changes made)
+(117,540 real changes made)
+(123,668 real changes made)
+(74,010 real changes made)
+(79,756 real changes made)
+(44,734 real changes made)
 
 . gen tn = real(s2)
-(190,535 missing values generated)
+(272,723 missing values generated)
 
 . gen byte fs    = ustrregexm(cx, "freestyle|musical|kur|pas de|quadrille")
 
@@ -5180,21 +5203,21 @@ variable judge1 was str1 now str68
 
 . replace lvn = 5 if missing(lvn) & !youth & ustrregexm(cx, "prix st|\bpsg\b") & !strpos(c
 > x, "special")
-(26,783 real changes made)
+(41,442 real changes made)
 
 . replace lvn = 7 if missing(lvn) & !youth & ustrregexm(cx, "intermediate (?:ii|2)\b|inter
 > (?:mediaire)? ii\b")
-(3,663 real changes made)
+(5,892 real changes made)
 
 . replace lvn = 6 if missing(lvn) & !youth & ustrregexm(cx, "intermediate (?:i|1)\b|interm
 > ediaire (?:i|1)\b|inter(?:mediaire)? i\b")
-(11,542 real changes made)
+(17,101 real changes made)
 
 . replace lvn = 8 if missing(lvn) & !youth & ustrregexm(cx, "grand prix")
-(11,341 real changes made)
+(19,331 real changes made)
 
 . replace lvn = . if fs
-(8,717 real changes made, 8,717 to missing)
+(10,626 real changes made, 10,626 to missing)
 
 . replace tn = cond(tn == 2, 9, cond(tn == 3, 2, cond(tn == 4, 3, tn))) ///
 >     if lvn == 2 & date < mdy(12, 1, 2014)
@@ -5206,7 +5229,7 @@ variable judge1 was str1 now str68
 
 Duplicates in terms of rk date class_name pct horse
 
-(3,612 observations deleted)
+(3,616 observations deleted)
 
 . gen cy = year(date) + (month(date) >= 10)        // competition year Oct 1 - Sep 30
 
@@ -5214,30 +5237,30 @@ Duplicates in terms of rk date class_name pct horse
 
 . drop s1 s2 fs youth rider
 
-. * Expect: 421,788 tests in all; by competition year (all three sources)
-. *   2015 7,489  2020 14,820  2024 69,444  2025 68,872  2026 67,735
+. * Expect: about 659,400 tests in all; by competition year (all three sources)
+. *   2015 7,489  2019 77,522  2020 45,843  2021 85,032  2024 73,727  2025 68,872  2026 67
+> ,735
 . tab cy
 
          cy |      Freq.     Percent        Cum.
 ------------+-----------------------------------
-       1900 |          1        0.00        0.00
-       2013 |      2,739        0.59        0.59
-       2014 |      3,740        0.81        1.40
-       2015 |      7,489        1.62        3.02
-       2016 |     13,605        2.94        5.96
-       2017 |     18,426        3.98        9.94
-       2018 |     19,303        4.17       14.11
-       2019 |     25,354        5.48       19.58
-       2020 |     14,820        3.20       22.79
-       2021 |     30,160        6.52       29.30
-       2022 |     33,205        7.17       36.47
-       2023 |     74,472       16.09       52.56
-       2024 |     73,726       15.93       68.49
-       2025 |     68,872       14.88       83.37
-       2026 |     67,735       14.63       98.00
-       2027 |      9,253        2.00      100.00
+       2013 |      2,739        0.42        0.42
+       2014 |      3,740        0.57        0.98
+       2015 |      7,489        1.14        2.12
+       2016 |     13,605        2.06        4.18
+       2017 |     18,426        2.79        6.98
+       2018 |     19,303        2.93        9.90
+       2019 |     77,522       11.76       21.66
+       2020 |     45,843        6.95       28.61
+       2021 |     85,032       12.90       41.51
+       2022 |     85,616       12.98       54.49
+       2023 |     80,494       12.21       66.70
+       2024 |     73,727       11.18       77.88
+       2025 |     68,872       10.44       88.32
+       2026 |     67,735       10.27       98.60
+       2027 |      9,253        1.40      100.00
 ------------+-----------------------------------
-      Total |    462,900      100.00
+      Total |    659,396      100.00
 
 . quietly save "$data/rides.dta", replace
 
@@ -5245,9 +5268,9 @@ Duplicates in terms of rk date class_name pct horse
 . /******************************************************************************
 >   A  MOVE-UPS TO THIRD, FOURTH AND PSG, AND THE MER
 > ******************************************************************************/
-. * Expect: 6,700 move-ups with the move-up in competition years 2015-2026;
-. *   83.8% without the MER (2nd->3rd 85%, 3rd->4th 81%, 4th->PSG 85%).
-. *   2025: 1,047 move-ups, 859 without the MER.
+. * Expect: 10,334 move-ups with the move-up in competition years 2015-2026;
+. *   81.4% without the MER (2nd->3rd 83%, 3rd->4th 78%, 4th->PSG 83%).
+. *   2025: 1,011 move-ups (947 riders), 817 without the MER.
 . * buildmoves: from rides in memory (rk date lvn tn pct mertest nj judge1),
 . * one row per rider moving up to Third, Fourth or PSG: the date of the first
 . * test at the new level (D), MER on record in the 8 years before (mer), tests
@@ -5256,48 +5279,55 @@ Duplicates in terms of rk date class_name pct horse
 . capture program drop buildmoves
 
 . program define buildmoves
-  1.     tempfile R moves
-  2.     quietly save `R'
-  3.     clear
-  4.     quietly save `moves', emptyok
-  5.     forvalues U = 3/5 {
-  6.         local L = `U' - 1
-  7.         use `R', clear
-  8.         quietly {
-  9.         bysort rk: egen double D = min(cond(lvn == `U', date, .))
- 10.         drop if missing(D)
- 11.         by rk: egen n_old = total(lvn == `L' & date < D)
- 12.         by rk: egen above = total(lvn > `U' & !missing(lvn) & date < D)
- 13.         drop if n_old == 0 | above > 0
- 14.         by rk: egen double med_old = median(cond(lvn == `L' & date < D, pct, .))
- 15.         gen double D8 = mdy(month(D), day(D), year(D) - 8)
- 16.         replace D8 = mdy(2, 28, year(D) - 8) if missing(D8)
- 17.         gen byte pass   = lvn == `L' & date < D & date >= D8 & mertest & pct >= 63
- 18.         gen byte panel  = pass & nj >= 2
- 19.         gen byte noj    = pass & nj == 0
- 20.         gen byte single = pass & nj == 1
- 21.         bysort rk single judge1: gen byte newj = single & _n == 1
- 22.         bysort rk: egen panels = total(panel)
- 23.         by rk: egen okc = total(panel + newj + noj)
- 24.         gen byte mer = (panels >= 1 & okc >= 2) | okc >= 3
- 25.         by rk: egen n_new = total(lvn == `U' & date >= D & date < D + 365)
- 26.         by rk: keep if _n == 1
- 27.         keep rk D mer n_new n_old med_old
- 28.         gen U = `U'
- 29.         append using `moves'
- 30.         quietly save `moves', replace
- 31.         }
- 32.     }
- 33.     use `moves', clear
- 34.     format D %td
- 35.     gen cy = year(D) + (month(D) >= 10)
- 36. end
+  1.     args lo hi                              // levels moved up TO; default Third to P
+> SG (3 5)
+  2.     if "`lo'" == "" local lo 3
+  3.     if "`hi'" == "" local hi 5
+  4.     tempfile R moves
+  5.     quietly save `R'
+  6.     clear
+  7.     quietly save `moves', emptyok
+  8.     forvalues U = `lo'/`hi' {
+  9.         local L = `U' - 1
+ 10.         use `R', clear
+ 11.         quietly {
+ 12.         bysort rk: egen double D = min(cond(lvn == `U', date, .))
+ 13.         drop if missing(D)
+ 14.         by rk: egen n_old = total(lvn == `L' & date < D)
+ 15.         by rk: egen above = total(lvn > `U' & !missing(lvn) & date < D)
+ 16.         drop if n_old == 0 | above > 0
+ 17.         by rk: egen double med_old = median(cond(lvn == `L' & date < D, pct, .))
+ 18.         gen double D8 = mdy(month(D), day(D), year(D) - 8)
+ 19.         replace D8 = mdy(2, 28, year(D) - 8) if missing(D8)
+ 20.         gen byte pass   = lvn == `L' & date < D & date >= D8 & mertest & pct >= 63
+ 21.         gen byte panel  = pass & nj >= 2
+ 22.         gen byte noj    = pass & nj == 0
+ 23.         gen byte single = pass & nj == 1
+ 24.         bysort rk single judge1: gen byte newj = single & _n == 1
+ 25.         bysort rk: egen panels = total(panel)
+ 26.         by rk: egen okc = total(panel + newj + noj)
+ 27.         gen byte mer = (panels >= 1 & okc >= 2) | okc >= 3
+ 28.         by rk: egen npass = total(pass)
+ 29.         gen byte two63 = npass >= 2            // generous: any two 63s on Tests 2/3,
+>  any judges
+ 30.         by rk: egen n_new = total(lvn == `U' & date >= D & date < D + 365)
+ 31.         by rk: keep if _n == 1
+ 32.         keep rk D mer two63 n_new n_old med_old
+ 33.         gen U = `U'
+ 34.         append using `moves'
+ 35.         quietly save `moves', replace
+ 36.         }
+ 37.     }
+ 38.     use `moves', clear
+ 39.     format D %td
+ 40.     gen cy = year(D) + (month(D) >= 10)
+ 41. end
 
 . 
 . use "$data/rides.dta", clear
 
 . keep if !missing(lvn) & inrange(cy, 2013, 2026)
-(113,391 observations deleted)
+(154,592 observations deleted)
 
 . keep rk date cy lvn tn pct mertest nj judge1
 
@@ -5317,7 +5347,7 @@ Duplicates in terms of rk date class_name pct horse
 .     gen byte nomer = !mer
 
 .     display as result "move-ups 2015-2026: " _N
-move-ups 2015-2026: 7293
+move-ups 2015-2026: 10334
 
 .     tabstat nomer n_new, by(U) stat(n mean) format(%6.3f)
 
@@ -5326,17 +5356,17 @@ Summary statistics: N, mean
 
        U |     nomer     n_new
 ---------+--------------------
-2nd->3rd |  3010.000  3010.000
-         |     0.850     4.441
+2nd->3rd |  4217.000  4217.000
+         |     0.834     4.811
 ---------+--------------------
-3rd->4th |  2401.000  2401.000
-         |     0.803     3.829
+3rd->4th |  3412.000  3412.000
+         |     0.777     4.096
 ---------+--------------------
-4th->PSG |  1882.000  1882.000
-         |     0.837     3.948
+4th->PSG |  2705.000  2705.000
+         |     0.829     4.300
 ---------+--------------------
-   Total |  7293.000  7293.000
-         |     0.831     4.112
+   Total |   1.0e+04   1.0e+04
+         |     0.814     4.441
 ------------------------------
 
 .     tab cy mer
@@ -5348,16 +5378,16 @@ Summary statistics: N, mean
       2016 |       189         26 |       215 
       2017 |       302         58 |       360 
       2018 |       332         47 |       379 
-      2019 |       375         76 |       451 
-      2020 |       263         46 |       309 
-      2021 |       505         89 |       594 
-      2022 |       518         90 |       608 
-      2023 |       910        162 |     1,072 
-      2024 |       904        236 |     1,140 
-      2025 |       858        195 |     1,053 
-      2026 |       843        190 |     1,033 
+      2019 |       891        141 |     1,032 
+      2020 |       762        170 |       932 
+      2021 |     1,283        265 |     1,548 
+      2022 |     1,093        292 |     1,385 
+      2023 |     1,000        275 |     1,275 
+      2024 |       869        261 |     1,130 
+      2025 |       817        194 |     1,011 
+      2026 |       807        181 |       988 
 -----------+----------------------+----------
-     Total |     6,063      1,230 |     7,293 
+     Total |     8,409      1,925 |    10,334 
 
 . restore
 
@@ -5387,11 +5417,11 @@ Summary for variables: nomer
 
        U |         N      mean
 ---------+--------------------
-2nd->3rd |  3010.000     0.850
-3rd->4th |  2401.000     0.803
-4th->PSG |  1882.000     0.837
+2nd->3rd |  4217.000     0.834
+3rd->4th |  3412.000     0.777
+4th->PSG |  2705.000     0.829
 ---------+--------------------
-   Total |  7293.000     0.831
+   Total |   1.0e+04     0.814
 ------------------------------
 
 . tabstat nomer if seen, by(U) stat(n mean) format(%6.3f)
@@ -5401,15 +5431,48 @@ Summary for variables: nomer
 
        U |         N      mean
 ---------+--------------------
-2nd->3rd |   335.000     0.460
-3rd->4th |   345.000     0.467
-4th->PSG |   206.000     0.510
+2nd->3rd |   571.000     0.455
+3rd->4th |   622.000     0.436
+4th->PSG |   377.000     0.496
 ---------+--------------------
-   Total |   886.000     0.474
+   Total |  1570.000     0.457
 ------------------------------
 
-. * Expect: all 85% / 81% / 85%; seen well 44% (277) / 49% (298) / 53% (158);
-. *         seen well, all levels: 733 riders, 48% without the MER.
+. gen byte no_two63 = !two63
+
+. tabstat no_two63 if seen, by(U) stat(n mean) format(%6.3f)
+
+Summary for variables: no_two63
+     by categories of: U 
+
+       U |         N      mean
+---------+--------------------
+2nd->3rd |   571.000     0.327
+3rd->4th |   622.000     0.312
+4th->PSG |   377.000     0.318
+---------+--------------------
+   Total |  1570.000     0.319
+------------------------------
+
+. * Expect: all 83% / 78% / 83%; seen well 45.5% (571) / 43.6% (622) / 49.6% (377);
+. *         seen well, all levels: 1,570 riders, 45.7% without the MER.
+. *         Generous (any two 63s on Tests 2/3, any judges), seen well: 32.7% / 31.2% / 31
+> .8%;
+. *         2021-2026 move-ups only (chart 1): 34.8% (462) / 30.9% (518) / 33.2% (313).
+. tabstat no_two63 if seen & inrange(cy, 2021, 2026), by(U) stat(n mean) format(%6.3f)
+
+Summary for variables: no_two63
+     by categories of: U 
+
+       U |         N      mean
+---------+--------------------
+2nd->3rd |   462.000     0.348
+3rd->4th |   518.000     0.309
+4th->PSG |   313.000     0.332
+---------+--------------------
+   Total |  1293.000     0.329
+------------------------------
+
 . gen byte band = cond(med_old < 60, 1, cond(med_old < 63, 2, 3)) if !missing(med_old)
 
 . label define band 1 "under 60" 2 "60 to 63" 3 "63+", replace
@@ -5421,24 +5484,100 @@ Summary for variables: nomer
            |          mer
       band |         0          1 |     Total
 -----------+----------------------+----------
-  under 60 |     44.76       3.43 |     23.02 
-  60 to 63 |     44.76      33.48 |     38.83 
-       63+ |     10.48      63.09 |     38.15 
+  under 60 |     42.34       3.64 |     21.34 
+  60 to 63 |     47.21      32.98 |     39.49 
+       63+ |     10.45      63.38 |     39.17 
 -----------+----------------------+----------
      Total |    100.00     100.00 |    100.00 
 
-. * Expect (seen well): with the MER 4% / 35% / 61%; without 46% / 45% / 8%.
+. * Expect (seen well): with the MER 4% / 33% / 63%; without 42% / 47% / 10%.
+. * Kept for sections K and F.10 (computed here, not typed in):
+. quietly summarize nomer if seen
+
+. global SEEN = r(mean)                     // share without the MER, riders seen well (~.
+> 474)
+
+. quietly count if seen & !mer & band == 2
+
+. local near = r(N)
+
+. quietly count if seen & !mer & !missing(band)
+
+. global NEAR = `near' / r(N)               // of those, share typically at 60-63 (~.448)
+
+. display "seen well without the MER: " %5.3f $SEEN "; of them typically at 60-63: " %5.3f
+>  $NEAR
+seen well without the MER: 0.457; of them typically at 60-63: 0.472
+
 . quietly save "$data/marginal.dta", replace
+
+. 
+. 
+. * J.5 FEI levels, chart 1 only (PSG -> I-1, I-1 -> I-2, I-2 -> GP). Same method;
+. * any test at the FEI level below counts. The money sections stay Third-PSG.
+. * Expect (seen well, 2015-2026 move-ups): no MER 29.4% (279) / 5.9% (68) / 42.9% (28).
+. *   Generous, 2021-2026 move-ups seen well: 23.2% (241) / 3.1% (64) / 23.1% (26).
+. use "$data/rides.dta", clear
+
+. keep if !missing(lvn) & inrange(cy, 2013, 2026)
+(154,592 observations deleted)
+
+. keep rk date cy lvn tn pct mertest nj judge1
+
+. buildmoves 6 8
+
+. keep if inrange(cy, 2015, 2026)
+(16 observations deleted)
+
+. gen byte nomer = !mer
+
+. gen byte no_two63 = !two63
+
+. gen byte seen = n_old >= 10
+
+. tabstat nomer if seen, by(U) stat(n mean) format(%6.3f)
+
+Summary for variables: nomer
+     by categories of: U 
+
+       U |         N      mean
+---------+--------------------
+       6 |   279.000     0.294
+       7 |    68.000     0.059
+       8 |    28.000     0.429
+---------+--------------------
+   Total |   375.000     0.261
+------------------------------
+
+. tabstat no_two63 if seen & inrange(cy, 2021, 2026), by(U) stat(n mean) format(%6.3f)
+
+Summary for variables: no_two63
+     by categories of: U 
+
+       U |         N      mean
+---------+--------------------
+       6 |   241.000     0.232
+       7 |    64.000     0.031
+       8 |    26.000     0.231
+---------+--------------------
+   Total |   331.000     0.193
+------------------------------
+
+. quietly save "$data/marginal_fei.dta", replace
 
 . 
 . * J.2 How much of the shows do these data cover, and does it change the answer?
 . * Shows in these data by competition year vs licensed dressage competitions held
 . * (xwalk_competitions_per_year.csv, see FOLDERS).
-. * Expect: 2016-20 13-19%, 2021-22 24-26%, 2023 38%, 2024 77%, 2025 77% (551 of 717).
+. * Expect (show keys in the data / shows held): 2019 604/745 (81%), 2020 340/391 (87%),
+. *   2021 664/727 (91%), 2022 654/715 (91%), 2023 655/734 (89%), 2024 584/708 (82%), 2025
+>  551/717 (77%).
+. *   (The post's 88-93% for 2019-2023 matches show names to the calendar, done in Python.
+> )
 . use "$data/rides.dta", clear
 
 . bysort cy show: keep if _n == 1
-(459,579 observations deleted)
+(654,343 observations deleted)
 
 . collapse (count) shows_data = ride, by(cy)
 
@@ -5456,15 +5595,15 @@ Summary for variables: nomer
 
     Result                           # of obs.
     -----------------------------------------
-    not matched                             3
+    not matched                             2
         from master                         0  
-        from using                          3  
+        from using                          2  
 
     matched                                13  
     -----------------------------------------
 
 . gen pct_covered = 100 * shows_data / held
-(3 missing values generated)
+(2 missing values generated)
 
 . list cy shows_data held pct_covered if inrange(cy, 2013, 2026), noobs sep(0)
 
@@ -5477,11 +5616,11 @@ Summary for variables: nomer
   | 2016         94    749   12.55007 |
   | 2017        112    732   15.30055 |
   | 2018        134    735   18.23129 |
-  | 2019        143    745   19.19463 |
-  | 2020         75    391   19.18159 |
-  | 2021        178    727   24.48418 |
-  | 2022        185    715   25.87413 |
-  | 2023        603    734   82.15259 |
+  | 2019        604    745   81.07382 |
+  | 2020        340    391   86.95652 |
+  | 2021        664    727   91.33425 |
+  | 2022        654    715   91.46853 |
+  | 2023        655    734   89.23706 |
   | 2024        584    708   82.48588 |
   | 2025        551    717   76.84798 |
   | 2026        546      .          . |
@@ -5490,11 +5629,11 @@ Summary for variables: nomer
 . 
 . * J.3 Riders seen well, by move-up year. If missing shows drove the number, it
 . * would fall as coverage grows. It doesn't.
-. * Expect: 2015-20 43% (152), 2021-23 46% (182), 2024-26 50% (399).
+. * Expect: 2015-20 45.8% (277), 2021-23 43.6% (675), 2024-26 48.1% (618).
 . use "$data/marginal.dta", clear
 
 . keep if seen
-(6,407 observations deleted)
+(8,764 observations deleted)
 
 . gen grp = cond(cy <= 2020, 1, cond(cy <= 2023, 2, 3))
 
@@ -5509,18 +5648,18 @@ Summary for variables: nomer
 
       grp |         N      mean
 ----------+--------------------
-2015-2020 |   152.000     0.428
-2021-2023 |   209.000     0.459
-2024-2026 |   525.000     0.493
+2015-2020 |   277.000     0.458
+2021-2023 |   675.000     0.436
+2024-2026 |   618.000     0.481
 ----------+--------------------
-    Total |   886.000     0.474
+    Total |  1570.000     0.457
 -------------------------------
 
 . 
 . * J.4 Throw away half the shows at random and redo everything (10 draws).
 . * Seeing half as much pushes the riders-seen-well number up by about 6 points,
 . * so with every show it would likely be a bit lower than ours: about 4 in 10.
-. * Expect (draws differ from Python's): seen well about 51% (44-56), all about 90%.
+. * Expect (draws differ from Python's): seen well about 51% (46-55), all about 89%.
 . set seed 20261218
 
 . matrix H = J(10, 2, .)
@@ -5551,16 +5690,16 @@ Summary for variables: nomer
 
 H[10,2]
      seen_well   everyone
- r1       50.0       89.6
- r2       47.7       88.9
- r3       51.7       89.6
- r4       47.6       88.5
- r5       53.3       89.2
- r6       50.5       87.9
- r7       52.9       89.2
- r8       55.6       89.8
- r9       50.5       89.8
-r10       50.3       88.9
+ r1       50.4       87.9
+ r2       53.7       89.4
+ r3       48.8       88.9
+ r4       50.2       88.7
+ r5       53.0       89.6
+ r6       54.2       88.8
+ r7       54.0       89.0
+ r8       52.0       88.5
+ r9       52.1       89.2
+r10       52.7       89.0
 
 . 
 . /******************************************************************************
@@ -5568,39 +5707,39 @@ r10       50.3       88.9
 > ******************************************************************************/
 . * Show key = source + show name without years, numbers, roman numerals, "and".
 . * C.1 rider x show x year (2014-2025), only shows held again the next year.
-. * Expect: 64,566 rider-show-years. Showed again next year (same show / any show):
-. *   under 58 24.6/57.4  58-60 27.1/61.3  60-62 27.6/64.1  62-64 30.8/67.0
-. *   64-66 33.1/70.3  66+ 35.6/74.7
-. * C.2 same rider, same year, 2+ such shows: back to the show where they scored
-. *   2+ points below their own average 33.5%, about the same 34.7%, 2+ above 34.5%.
-. * C.3 same rider, different years (riders with 3+ years, 2014-2025; 31,377
+. * Expect: 96,918 rider-show-years. Showed again next year (same show / any show):
+. *   under 58 22.4/59.1  58-60 24.5/63.0  60-62 25.3/65.9  62-64 28.5/69.3
+. *   64-66 30.2/72.2  66+ 32.9/77.2
+. * C.2 same rider, same year, 2+ such shows (66,552): back to the show where they scored
+. *   2+ points below their own average 29.7%, about the same 32.0%, 2+ above 32.3%.
+. * C.3 same rider, different years (riders with 3+ years, 2014-2025; 53,340
 . *   rider-years): showed again next year after a worse year (2+ points below
-. *   own average) 59.6%, usual year 70.8%, better year 71.8%.
+. *   own average) 60.7%, usual year 72.5%, better year 73.1%.
 . use "$data/rides.dta", clear
 
 . keep if !missing(lvn) & inrange(cy, 2013, 2026)
-(113,391 observations deleted)
+(154,592 observations deleted)
 
 . gen sk = ustrlower(sname)
 
 . replace sk = ustrregexra(sk, "\b(19|20)[0-9][0-9]\b", " ")
-(225,738 real changes made)
+(276,558 real changes made)
 
 . replace sk = subinstr(sk, "&", " and ", .)
 variable sk was str96 now str97
-(35,447 real changes made)
+(40,500 real changes made)
 
 . replace sk = ustrregexra(sk, "[^a-z ]", " ")
-(102,097 real changes made)
+(160,327 real changes made)
 
 . replace sk = ustrregexra(sk, "\b(i|ii|iii|iv|v|and)\b", " ")
-(176,952 real changes made)
+(231,873 real changes made)
 
 . replace sk = strtrim(ustrregexra(sk, "\s+", " "))
-(312,978 real changes made)
+(431,661 real changes made)
 
 . replace sk = src + ":" + sk
-(349,509 real changes made)
+(504,804 real changes made)
 
 . keep rk sk cy pct
 
@@ -5617,10 +5756,10 @@ variable sk was str96 now str97
 
 Duplicates in terms of all variables
 
-(347,130 observations deleted)
+(501,224 observations deleted)
 
 .     replace cy = cy - 1
-(2,379 real changes made)
+(3,580 real changes made)
 
 .     gen byte held_next = 1
 
@@ -5636,10 +5775,10 @@ Duplicates in terms of all variables
 
 Duplicates in terms of all variables
 
-(285,737 observations deleted)
+(420,249 observations deleted)
 
 .     replace cy = cy - 1
-(63,772 real changes made)
+(84,555 real changes made)
 
 .     gen byte any = 1
 
@@ -5654,7 +5793,7 @@ Duplicates in terms of all variables
 .     keep rk sk cy
 
 .     replace cy = cy - 1
-(137,729 real changes made)
+(199,154 real changes made)
 
 .     gen byte same = 1
 
@@ -5666,43 +5805,43 @@ Duplicates in terms of all variables
 
     Result                           # of obs.
     -----------------------------------------
-    not matched                        67,395
-        from master                    67,395  
+    not matched                       101,746
+        from master                   101,746  
         from using                          0  
 
-    matched                            70,334  
+    matched                            97,408  
     -----------------------------------------
 
 . keep if held_next == 1 & inrange(cy, 2014, 2025)
-(67,885 observations deleted)
+(102,236 observations deleted)
 
 . merge 1:1 rk sk cy using `rss', keep(master match) nogen
 
     Result                           # of obs.
     -----------------------------------------
-    not matched                        48,773
-        from master                    48,773  
+    not matched                        69,524
+        from master                    69,524  
         from using                          0  
 
-    matched                            21,071  
+    matched                            27,394  
     -----------------------------------------
 
 . merge m:1 rk cy using `rs', keep(master match) nogen
 
     Result                           # of obs.
     -----------------------------------------
-    not matched                        22,523
-        from master                    22,523  
+    not matched                        29,663
+        from master                    29,663  
         from using                          0  
 
-    matched                            47,321  
+    matched                            67,255  
     -----------------------------------------
 
 . replace same = 0 if missing(same)
-(48,773 real changes made)
+(69,524 real changes made)
 
 . replace any  = 0 if missing(any)
-(22,523 real changes made)
+(29,663 real changes made)
 
 . egen band = cut(pct), at(0 58 60 62 64 66 100) icodes
 
@@ -5711,7 +5850,7 @@ Duplicates in terms of all variables
 . label values band band
 
 . display as result "rider-show-years: " _N
-rider-show-years: 69844
+rider-show-years: 96918
 
 . tabstat same any, by(band) stat(mean n) format(%5.3f)
 
@@ -5720,26 +5859,26 @@ Summary statistics: mean, N
 
     band |      same       any
 ---------+--------------------
-under 58 |     0.242     0.581
-         |  8772.000  8772.000
----------+--------------------
-   58-60 |     0.267     0.617
-         |  7695.000  7695.000
----------+--------------------
-   60-62 |     0.271     0.647
-         |   1.1e+04   1.1e+04
----------+--------------------
-   62-64 |     0.304     0.677
-         |   1.3e+04   1.3e+04
----------+--------------------
-   64-66 |     0.326     0.710
+under 58 |     0.224     0.591
          |   1.2e+04   1.2e+04
 ---------+--------------------
-     66+ |     0.350     0.753
+   58-60 |     0.245     0.630
+         |   1.0e+04   1.0e+04
+---------+--------------------
+   60-62 |     0.253     0.659
+         |   1.5e+04   1.5e+04
+---------+--------------------
+   62-64 |     0.285     0.693
+         |   1.8e+04   1.8e+04
+---------+--------------------
+   64-66 |     0.302     0.722
          |   1.7e+04   1.7e+04
 ---------+--------------------
-   Total |     0.302     0.678
-         |   7.0e+04   7.0e+04
+     66+ |     0.329     0.772
+         |   2.5e+04   2.5e+04
+---------+--------------------
+   Total |     0.283     0.694
+         |   9.7e+04   9.7e+04
 ------------------------------
 
 . quietly save "$data/retain_show.dta", replace
@@ -5748,7 +5887,7 @@ under 58 |     0.242     0.581
 . bysort rk cy: gen nsh = _N
 
 . keep if nsh >= 2
-(23,087 observations deleted)
+(30,366 observations deleted)
 
 . by rk cy: egen m = mean(pct)
 
@@ -5768,11 +5907,11 @@ Summary for variables: same
 
               db |      mean         N
 -----------------+--------------------
-worse (2+ below  |     0.325  7599.000
-  about the same |     0.342   3.2e+04
-better (2+ above |     0.343  7658.000
+worse (2+ below  |     0.297   1.1e+04
+  about the same |     0.320   4.4e+04
+better (2+ above |     0.323   1.1e+04
 -----------------+--------------------
-           Total |     0.339   4.7e+04
+           Total |     0.317   6.7e+04
 --------------------------------------
 
 . * C.3 rider-years
@@ -5784,17 +5923,17 @@ better (2+ above |     0.343  7658.000
 
     Result                           # of obs.
     -----------------------------------------
-    not matched                        33,342
-        from master                    33,342  
+    not matched                        41,751
+        from master                    41,751  
         from using                          0  
 
-    matched                            30,430  
+    matched                            42,804  
     -----------------------------------------
 
 . rename any nxt
 
 . replace nxt = 0 if missing(nxt)
-(33,342 real changes made)
+(41,751 real changes made)
 
 . keep if inrange(cy, 2014, 2025)
 (8,808 observations deleted)
@@ -5802,7 +5941,7 @@ better (2+ above |     0.343  7658.000
 . bysort rk: gen ny = _N
 
 . keep if ny >= 3
-(19,768 observations deleted)
+(22,407 observations deleted)
 
 . by rk: egen m = mean(pct)
 
@@ -5815,7 +5954,7 @@ better (2+ above |     0.343  7658.000
 . label values db db2
 
 . display as result "rider-years (riders with 3+ years): " _N
-rider-years (riders with 3+ years): 35196
+rider-years (riders with 3+ years): 53340
 
 . tabstat nxt, by(db) stat(mean n) format(%5.3f)
 
@@ -5824,11 +5963,11 @@ Summary for variables: nxt
 
          db |      mean         N
 ------------+--------------------
- worse year |     0.606  6979.000
- usual year |     0.729   2.1e+04
-better year |     0.734  7315.000
+ worse year |     0.607   1.1e+04
+ usual year |     0.725   3.2e+04
+better year |     0.731   1.1e+04
 ------------+--------------------
-      Total |     0.705   3.5e+04
+      Total |     0.703   5.3e+04
 ---------------------------------
 
 . quietly save "$data/retain_year.dta", replace
@@ -5841,13 +5980,12 @@ better year |     0.734  7315.000
 . * any class) in their first year up = what is at stake if they stop showing.
 . * Riders held back who keep showing at the lower level are NOT lost entries.
 . * "Like a bad year" = extra share who don't show the next year after a worse
-. * year than usual (C.3: 70.8% - 59.6% = 11.1 points; the post rounds to about 11 in 100)
+. * year than usual (C.3: 72.9% - 60.6% = 12.3 points; the post rounds to about 12 in 100)
 > .
 . * Show fees per test: $145 = $55 class fee + half of $180 per show (2 tests per
 . * show), the 2026 prices from the "What does it cost to show?" post (costtoshow).
-. * Expect: 812 riders; 7,891 tests in their first year up; 68,872 tests in all
-. *   in 2025. Like a bad year: 11.1% quit -> 879 tests, 1.3% of all, about $127k
-. *   in show fees (riders in these data only).
+. * Expect: 773 riders; 7,003 tests in their first year up (9.06 each); 68,872
+. *   tests in all in 2025. Like a bad year: 11.84% quit (usual year 72.5% back).
 . use "$data/retain_year.dta", clear
 
 . collapse (mean) nxt, by(db)
@@ -5857,7 +5995,7 @@ better year |     0.734  7315.000
 . use "$data/moves.dta", clear
 
 . keep if cy == 2025 & mer == 0
-(6,497 observations deleted)
+(9,579 observations deleted)
 
 . keep rk D
 
@@ -5866,7 +6004,7 @@ better year |     0.734  7315.000
 . bysort rk: gen byte one = _n == 1
 
 . count if one
-  811
+  773
 
 . local nriders = r(N)
 
@@ -5883,13 +6021,13 @@ better year |     0.734  7315.000
 . joinby rk using `nm'
 
 . keep if date >= D & date < D + 365
-(18,892 observations deleted)
+(22,107 observations deleted)
 
 . duplicates drop ride, force
 
 Duplicates in terms of ride
 
-(370 observations deleted)
+(327 observations deleted)
 
 . local ent_nomer = _N
 
@@ -5931,10 +6069,10 @@ number of observations (_N) was 0, now 1
 
   +-----------------------------------------------------------------------------+
   | year | riders_nomer | entries_nomer_~l | entries_all | q_bad | fee_per_ride |
-  | 2025 |          811 |             7646 |       68872 | 12.29 |          145 |
+  | 2025 |          773 |             7003 |       68872 | 11.84 |          145 |
   |-----------------------------------------------------------------------------|
   |        lost_bad        |        lost_bad_sh        |        fees_bad        |
-  |             939        |               1.36        |         136,221        |
+  |             829        |               1.20        |         120,221        |
   +-----------------------------------------------------------------------------+
 
 . quietly save "$data/scenario.dta", replace
@@ -5944,40 +6082,48 @@ number of observations (_N) was 0, now 1
 >   K  PART 8: HOW BIG IS THE HIT? A BAND AND SCENARIOS, SCALED TO ALL RIDES
 > ******************************************************************************/
 . * Riders moving up in 2025 (any of Third, Fourth, PSG; each rider once), scaled to
-. * all recognized rides (USDF's published count, 85,784 in 2019) / tests here in 2025.
+. * all recognized rides: USDF's published count for 2025 (73,940, competition year
+. * Dec 1 - Nov 30) / tests here in the same USDF year.
 . * Share who don't have the MER yet: LOW = USEF's FAQ (100 - 72.06 / 76.13 / 71.31%
 . * eligible at Third / Fourth / PSG, average 26.8%); MIDDLE = our guess with every
 . * show (40%); HIGH = riders we see well (47%, section J). The raw share in these
 . * data (about 84%) is too high: we miss shows where riders earned their MER.
 . * Per rider who stops: their first-year tests here (5,538 / 580 = 9.5) x $145 show
 . * fees; USDF dues $100; USEF dues $100 + $25 drug fee per show (about 2 tests a show).
-. * Expect: 978 riders moving up here, about 1,218 nationally (x1.25); without the MER
-. *   about 326 (USEF) / 487 / 581 (ours, 47.7%). Per rider who stops: 9.7 tests, about $1
-> ,409
-. *   in show fees, $100 USDF, about $221 USEF. 11.1% stop (bad-year quit rate, C.3): 36-6
-> 5 riders,
-. *   $51-91k show fees, $3.6-6.5k USDF, $8.1-14.3k USEF. 50% stop: 163-291 riders, $230-4
-> 09k, $16-29k, $36-64k.
+. * Expect: 947 riders moving up here, about 1,008 nationally (x1.065 = 73,940 / 69,452);
+. *   without the MER about 270 (USEF) / 403 / 461 (ours, 45.7%, section J). Per rider who
+. *   stops: 9.1 tests, about $1,314 in show fees, $100 USDF, about $213 USEF.
+. *   11.8% stop (bad-year quit rate, C.3): 32-55 riders, $42-72k show fees.
+. *   50% stop: 135-231 riders, $177-303k show fees.
 . quietly import delimited using "$raw/xwalks/xwalk_usdf_members_rides.csv", clear varname
 > s(1) case(lower)
 
-. quietly summarize value if measure == "rides" & year == 2019
+. quietly summarize value if measure == "rides" & year == 2025
 
 . local nat = r(mean)
 
+. assert !missing(`nat')   // stops here if raw/xwalks/xwalk_usdf_members_rides.csv is the
+>  old copy (needs the 2025 rides row: 73,940)
+
 . use "$data/rides.dta", clear
 
-. quietly count if cy == 2025
+. gen uy = year(date) + (month(date) == 12)    // USDF competition year Dec 1 - Nov 30
+
+. quietly count if uy == 2025
 
 . local scale = `nat' / r(N)
+
+. global SCALE = `scale'
+
+. global PUB = `nat'
 
 . use "$data/moves.dta", clear
 
 . keep if cy == 2025
-(6,302 observations deleted)
+(9,385 observations deleted)
 
 . bysort rk: keep if _n == 1
-(68 observations deleted)
+(64 observations deleted)
 
 . local up_here = _N
 
@@ -5996,11 +6142,11 @@ number of observations (_N) was 0, now 1
 
 . display "riders moving up 2025: " `up_here' " here, " %6.0fc `up_nat' " nationally (scal
 > e x" %4.2f `scale' ")"
-riders moving up 2025: 985 here,  1,227 nationally (scale x1.25)
+riders moving up 2025: 947 here,  1,008 nationally (scale x1.06)
 
 . display "per rider who stops: tests " %4.1f `tests_per' ", show fees $" %6.0fc `fee_r' "
 > , USDF $100, USEF $" %4.0f `usef_r'
-per rider who stops: tests  9.4, show fees $ 1,367, USDF $100, USEF $ 218
+per rider who stops: tests  9.1, show fees $ 1,314, USDF $100, USEF $ 213
 
 . preserve
 
@@ -6023,13 +6169,13 @@ number of observations (_N) was 0, now 1
 
 . clear
 
-. input str6 end share
+. set obs 3
+number of observations (_N) was 0, now 3
 
-           end      share
-  1. "USEF"  .268
-  2. "middle" .40
-  3. "ours"  .477
-  4. end
+. gen str6 end = cond(_n == 1, "USEF", cond(_n == 2, "middle", "ours"))
+
+. gen double share = cond(_n == 1, .268, cond(_n == 2, .40, $SEEN))   // input cannot read
+>  a $global
 
 . gen affected = share * `up_nat'
 
@@ -6055,29 +6201,30 @@ number of observations (_N) was 0, now 1
 
 . list end affected stop riders showfees usdf usef, noobs sepby(stop) abbrev(10)
 
-  +--------------------------------------------------------------------+
-  |    end   affected       stop   riders   showfees     usdf     usef |
-  |--------------------------------------------------------------------|
-  |   USEF        329        .05       16     22,474    1,644    3,581 |
-  | middle        491        .05       25     33,544    2,454    5,345 |
-  |   ours        585        .05       29     40,001    2,926    6,374 |
-  |--------------------------------------------------------------------|
-  |   USEF        329   .1228686       40     55,228    4,040    8,801 |
-  | middle        491   .1228686       60     82,429    6,030   13,136 |
-  |   ours        585   .1228686       72     98,297    7,191   15,664 |
-  |--------------------------------------------------------------------|
-  |   USEF        329        .25       82    112,371    8,220   17,907 |
-  | middle        491        .25      123    167,719   12,269   26,727 |
-  |   ours        585        .25      146    200,004   14,630   31,872 |
-  |--------------------------------------------------------------------|
-  |   USEF        329         .5      164    224,743   16,440   35,814 |
-  | middle        491         .5      245    335,437   24,537   53,454 |
-  |   ours        585         .5      293    400,009   29,261   63,744 |
-  +--------------------------------------------------------------------+
+  +---------------------------------------------------------------------+
+  |    end   affected        stop   riders   showfees     usdf     usef |
+  |---------------------------------------------------------------------|
+  |   USEF        270         .05       14     17,747    1,351    2,881 |
+  | middle        403         .05       20     26,488    2,016    4,300 |
+  |   ours        461         .05       23     30,284    2,305    4,916 |
+  |---------------------------------------------------------------------|
+  |   USEF        270   .11839348       32     42,022    3,199    6,822 |
+  | middle        403   .11839348       48     62,720    4,775   10,181 |
+  |   ours        461   .11839348       55     71,708    5,459   11,641 |
+  |---------------------------------------------------------------------|
+  |   USEF        270         .25       68     88,734    6,755   14,404 |
+  | middle        403         .25      101    132,439   10,082   21,499 |
+  |   ours        461         .25      115    151,420   11,527   24,580 |
+  |---------------------------------------------------------------------|
+  |   USEF        270          .5      135    177,469   13,510   28,809 |
+  | middle        403          .5      202    264,879   20,164   42,998 |
+  |   ours        461          .5      231    302,839   23,054   49,160 |
+  +---------------------------------------------------------------------+
 
-. * Chasing (upper bound): riders typically at 60-63 (44% of those without the MER)
+. * Chasing (upper bound): riders typically at 60-63 ($NEAR, about 45% of those without th
+> e MER)
 . * ride about 5 extra shows (2 tests, $180 + 2 x $55 = $290 a show).
-. gen chase = affected * .44 * 5 * 290 if stop == .05
+. gen chase = affected * $NEAR * 5 * 290 if stop == .05
 (9 missing values generated)
 
 . format chase %10.0fc
@@ -6087,12 +6234,713 @@ number of observations (_N) was 0, now 1
   +------------------+
   |    end     chase |
   |------------------|
-  |   USEF   209,776 |
-  | middle   313,098 |
-  |   ours   373,370 |
+  |   USEF   184,979 |
+  | middle   276,088 |
+  |   ours   315,655 |
   +------------------+
 
-. * Expect chase: about $208k (USEF) to $371k (ours).
+. * Expect chase: about $185k (USEF) to $316k (ours).
+. /******************************************************************************
+>   K2  PART 8 ADD-ONS: RIDERS ALREADY AT THE LEVEL, OVER TIME, REGIONALS
+> ******************************************************************************/
+. * The proposed rule (DR119.15) covers riders "competing at Third Level and above",
+. * and riders at Regional Championships must have the MER for the level they ride.
+. * Uses rides.dta (1), moves.dta (A), retain_year.dta (C.3), hit_band.dta and the
+. * globals SEEN (J), QBAD, SCALE and PUB (K). Same prices as K and F.10.
+. 
+. * ---- K2.1 Usual return rate (C.3) and the 5-year multiplier --------------------
+. * A new group of riders moves up every year, and each would otherwise have come back
+. * at the usual rate, so by year 5 the yearly loss = one year's x (1 + u + ... + u^4).
+. * Riders already at the level are hit once; their loss fades at the same rate, so
+. * the 5-year TOTAL is one year's x the same multiplier.
+. * Expect: usual return 0.725, bad-year quit 11.84 points, 5-year multiplier 2.91.
+. use "$data/retain_year.dta", clear
+
+. collapse (mean) nxt, by(db)
+
+. global USUAL = nxt[2]
+
+. global ACC = 1 + $USUAL + $USUAL^2 + $USUAL^3 + $USUAL^4
+
+. display "usual return " %5.3f $USUAL "; bad-year quit " %5.2f $QBAD " points; 5-year mul
+> tiplier " %4.2f $ACC
+usual return 0.725; bad-year quit 11.84 points; 5-year multiplier 2.91
+
+. 
+. * ---- K2.2 Riders already at Third, Fourth or PSG in 2025 ------------------------
+. * Established at level U = rode U in 2025, and their first ride at U anywhere in
+. * these data was 365+ days before their first 2025 ride at U. MER on record = the
+. * draft rule at the level below or higher, in the 8 years before that 2025 ride.
+. * Seen well = 10+ tests at the level below or higher in that window. A rider at
+. * two levels lacks the MER if they lack it at either one.
+. * Expect: 1,878 riders here, about 1,999 nationally (x1.065); no MER on record
+. *   22.3% (seen well) to 32.2% (all); riders without it rode 6.8 tests in 2025.
+. tempfile est estr
+
+. clear
+
+. quietly save `est', emptyok
+
+. forvalues U = 3/5 {
+  2.     use rk date cy lvn pct mertest nj judge1 using "$data/rides.dta", clear
+  3.     keep if !missing(lvn)
+  4.     quietly {
+  5.     bysort rk: egen double first = min(cond(lvn == `U', date, .))
+  6.     by rk: egen double d0 = min(cond(lvn == `U' & cy == 2025, date, .))
+  7.     keep if !missing(d0) & d0 - first >= 365
+  8.     gen double d8 = mdy(month(d0), day(d0), year(d0) - 8)
+  9.     replace d8 = mdy(2, 28, year(d0) - 8) if missing(d8)
+ 10.     gen byte win    = date < d0 & date >= d8 & lvn >= `U' - 1
+ 11.     gen byte pass   = win & mertest & pct >= 63
+ 12.     gen byte panel  = pass & nj >= 2
+ 13.     gen byte noj    = pass & nj == 0
+ 14.     gen byte single = pass & nj == 1
+ 15.     bysort rk single judge1: gen byte newj = single & _n == 1
+ 16.     bysort rk: egen panels = total(panel)
+ 17.     by rk: egen okc = total(panel + newj + noj)
+ 18.     gen byte mer = (panels >= 1 & okc >= 2) | okc >= 3
+ 19.     by rk: egen n_before = total(win)
+ 20.     by rk: egen double med = median(cond(date < d0 & date >= d8 & lvn == `U', pct, .)
+> )
+ 21.     by rk: keep if _n == 1
+ 22.     keep rk mer n_before med
+ 23.     gen U = `U'
+ 24.     append using `est'
+ 25.     quietly save `est', replace
+ 26.     }
+ 27. }
+(148,820 observations deleted)
+(148,820 observations deleted)
+(148,820 observations deleted)
+
+. use `est', clear
+
+. gen byte seen = n_before >= 10
+
+. * typical score (median at the level, 8 years before), riders seen well, one row per
+. * rider and level (chart 2 and the chase rows in K2.3)
+. gen byte band = cond(med < 60, 1, cond(med < 63, 2, 3)) if !missing(med)
+(34 missing values generated)
+
+. label define band 1 "under 60" 2 "60 to 63" 3 "63+", replace
+
+. label values band band
+
+. tab band mer if seen, column nofreq
+
+           |          mer
+      band |         0          1 |     Total
+-----------+----------------------+----------
+  under 60 |     66.48       7.55 |     18.10 
+  60 to 63 |     25.98      28.32 |     27.90 
+       63+ |      7.54      64.13 |     54.00 
+-----------+----------------------+----------
+     Total |    100.00     100.00 |    100.00 
+
+. * Expect (seen well, rider-levels): without the MER 66.5% / 26.0% / 7.5% (358);
+. *   with it 7.6% / 28.3% / 64.1% (1,642).
+. quietly count if seen & !mer & band == 2
+
+. local nr = r(N)
+
+. quietly count if seen & !mer & !missing(band)
+
+. global NEAR_EST = `nr' / r(N)
+
+. quietly save "$data/est_levels.dta", replace
+
+. collapse (min) mer (max) seen, by(rk)
+
+. quietly count
+
+. local n_here = r(N)
+
+. local n_est = `n_here' * $SCALE
+
+. quietly summarize mer if seen
+
+. local e_lo = 1 - r(mean)
+
+. quietly summarize mer
+
+. local e_hi = 1 - r(mean)
+
+. quietly save `estr'
+
+. use rk cy using "$data/rides.dta", clear
+
+. keep if cy == 2025
+(590,524 observations deleted)
+
+. gen byte one = 1
+
+. collapse (sum) n25 = one, by(rk)
+
+. merge 1:1 rk using `estr', keep(using match) nogenerate
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,878  
+    -----------------------------------------
+
+. quietly summarize n25 if !mer
+
+. local tp_est = r(mean)
+
+. display "established riders: " `n_here' " here, " %6.0fc `n_est' " nationally; no MER " 
+> %5.3f `e_lo' " (seen well) - " %5.3f `e_hi' " (all); tests in 2025 " %4.1f `tp_est'
+established riders: 1878 here,  1,999 nationally; no MER 0.223 (seen well) - 0.322 (all); 
+> tests in 2025  6.8
+
+. 
+. * ---- K2.3 What riders who stop would cost, one year and over 5 years ------------
+. * Movers: riders moving up in 2025 (K): USEF's share (26.8%) to ours (45.7%, J), first-y
+> ear
+. *   tests per rider (D). Established: K2.2 shares, their 2025 tests.
+. * Per rider who stops: tests x $145 show fees; USDF + USEF dues $200; USEF drug fee
+. *   $25 per show (2 tests a show); USDF test fee = FY2026 competitions revenue / rides.
+. * Expect (riders; show fees $k; USDF+USEF $k):
+. *   movers, 11.8% stop: 32-55; 42-72; 11-19        half: 135-231; 177-303; 46-78
+. *   established, 11.8%: 53-76; 52-75; 16-23        half: 223-322; 220-318; 68-98
+. *   x2.91 over 5 years: movers 11.8% USDF+USEF 32-54 a year by year 5;
+. *   established 11.8% 47-68 in total.
+. * Chase (chart 3b): riders without the MER typically at 60-63 (movers $NEAR, 47.2%;
+. *   established $NEAR_EST, 26.0%) ride 5 extra shows (10 tests): show fees 5 x $290,
+. *   USEF drug fee 5 x $25 + USDF test fee x 10. Stored as negative losses (= gains).
+. * Expect chase: movers 128-218 riders, +185-316 show fees, +20-34 USDF+USEF;
+. *   established 116-167, +168-242, +18-26.
+. use "$data/hit_band.dta", clear
+
+. local up = up_nat[1]
+
+. local tp_mov = tests_per[1]
+
+. quietly import delimited using "$raw/xwalks/xwalk_990_revenue_lines.csv", clear varnames
+> (1) case(lower)
+
+. quietly summarize amount if org == "USDF" & fy == 2026 & line == "COMPETITIONS"
+
+. local usdf_t = r(mean) / $PUB
+
+. clear
+
+. input str12 group str10 stop double q
+
+            group        stop           q
+  1. "movers"      "bad year" 0
+  2. "movers"      "half"     .5
+  3. "established" "bad year" 0
+  4. "established" "half"     .5
+  5. "movers"      "chase"    0
+  6. "established" "chase"    0
+  7. end
+
+. replace q = $QBAD / 100 if stop == "bad year"
+(2 real changes made)
+
+. replace q = cond(group == "movers", $NEAR, $NEAR_EST) if stop == "chase"
+(2 real changes made)
+
+. gen double a  = cond(group == "movers", .268 * `up', `e_lo' * `n_est')
+
+. gen double b  = cond(group == "movers", $SEEN * `up', `e_hi' * `n_est')
+
+. gen double tp = cond(group == "movers", `tp_mov', `tp_est')
+
+. gen double fee = cond(stop == "chase", -5 * 290, tp * 145)
+
+. gen double org = cond(stop == "chase", -(5 * 25 + 10 * `usdf_t'), 200 + 25 * tp / 2 + `u
+> sdf_t' * tp)
+
+. gen riders_lo = q * a
+
+. gen riders_hi = q * b
+
+. gen fees_lo_k = q * a * fee / 1000
+
+. gen fees_hi_k = q * b * fee / 1000
+
+. gen org_lo_k  = q * a * org / 1000
+
+. gen org_hi_k  = q * b * org / 1000
+
+. format riders_* fees_* org_* %6.0f
+
+. list group stop riders_lo riders_hi fees_lo_k fees_hi_k org_lo_k org_hi_k, noobs sep(0) 
+> abbrev(10)
+
+  +-----------------------------------------------------------------------------------+
+  |       group |     stop | riders_lo | riders_hi | fees_lo_k | fees_hi_k | org_lo_k |
+  |      movers | bad year |        32 |        55 |        42 |        72 |       11 |
+  |-----------------------------------------------------------------------------------|
+  |                                     org_hi_k                                      |
+  |                                           19                                      |
+  +-----------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------+
+  |       group |     stop | riders_lo | riders_hi | fees_lo_k | fees_hi_k | org_lo_k |
+  |      movers |     half |       135 |       231 |       177 |       303 |       46 |
+  |-----------------------------------------------------------------------------------|
+  |                                     org_hi_k                                      |
+  |                                           78                                      |
+  +-----------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------+
+  |       group |     stop | riders_lo | riders_hi | fees_lo_k | fees_hi_k | org_lo_k |
+  | established | bad year |        53 |        76 |        52 |        75 |       16 |
+  |-----------------------------------------------------------------------------------|
+  |                                     org_hi_k                                      |
+  |                                           23                                      |
+  +-----------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------+
+  |       group |     stop | riders_lo | riders_hi | fees_lo_k | fees_hi_k | org_lo_k |
+  | established |     half |       223 |       322 |       220 |       318 |       68 |
+  |-----------------------------------------------------------------------------------|
+  |                                     org_hi_k                                      |
+  |                                           98                                      |
+  +-----------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------+
+  |       group |     stop | riders_lo | riders_hi | fees_lo_k | fees_hi_k | org_lo_k |
+  |      movers |    chase |       128 |       218 |      -185 |      -316 |      -20 |
+  |-----------------------------------------------------------------------------------|
+  |                                     org_hi_k                                      |
+  |                                          -34                                      |
+  +-----------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------+
+  |       group |     stop | riders_lo | riders_hi | fees_lo_k | fees_hi_k | org_lo_k |
+  | established |    chase |       116 |       167 |      -168 |      -242 |      -18 |
+  |-----------------------------------------------------------------------------------|
+  |                                     org_hi_k                                      |
+  |                                          -26                                      |
+  +-----------------------------------------------------------------------------------+
+
+. quietly save "$data/groups.dta", replace
+
+. drop if stop == "chase"
+(2 observations deleted)
+
+. display "over 5 years (x" %4.2f $ACC "): movers = yearly loss by year 5; established = 5
+> -year total"
+over 5 years (x2.91): movers = yearly loss by year 5; established = 5-year total
+
+. foreach v in fees_lo_k fees_hi_k org_lo_k org_hi_k {
+  2.     gen `v'5 = `v' * $ACC
+  3. }
+
+. format *_k5 %6.0f
+
+. list group stop fees_lo_k5 fees_hi_k5 org_lo_k5 org_hi_k5, noobs sep(0) abbrev(10)
+
+  +--------------------------------------------------------------------------+
+  |       group       stop   fees_lo_k5   fees_hi_k5   org_lo_k5   org_hi_k5 |
+  |--------------------------------------------------------------------------|
+  |      movers   bad year          122          209          32          54 |
+  |      movers       half          516          881         134         228 |
+  | established   bad year          152          219          47          68 |
+  | established       half          640          925         198         286 |
+  +--------------------------------------------------------------------------+
+
+. 
+. * ---- K2.4 Regional Championships: who rides Third to PSG without the MER? -------
+. * Regionals = championship classes at shows named Great American / GAIG / USDF and
+. * region. Levels are read from the class name, including short names ("Reg 1 Finals:
+. * 3rd O", "Int I O"). Youth, para and "special" classes left out. MER on record =
+. * the draft rule for the level ridden, from non-championship rides in the 8 years
+. * before. New to the level = first ride at that level under 365 days before (these
+. * are already the Part 8 movers); established = everyone else.
+. * Money at stake: USDF's FY2026 regionals and Finals revenue lines x the share of
+. * rides from established riders without the MER (assumes money follows rides).
+. * Expect (2025-2026 seasons): 1,319 Third-PSG regionals rides, 796 riders, 20.8% new
+. *   to the level; regions seen 6 (2025) and 7 (2026) of 9; established no MER 4.1%
+. *   (seen well) to 5.2% (all), 23 and 30 riders seen -> about 29-37 a season in all 9; T
+> hird-PSG = 36.3% of regionals rides, 33.6% of
+. *   Finals rides; established Finals riders without the MER 2.0% (196);
+. *   at stake about $13.5-15.6k (0.2-0.3% of USDF revenue).
+. use "$data/rides.dta", clear
+
+. normname hk horse
+(16 missing values generated)
+
+. gen sn = ustrlower(sname)
+
+. gen byte champs = ustrregexm(cx, "championship|\bch\.|\bfinals?\b|\bchamp\b") ///
+>     & ustrregexm(sn, "great am|gaig|usdf") & ustrregexm(sn, "region|\breg\b|\breg\.")
+
+. gen byte champ = champs & ustrregexm(cx, "gaig|great am|gr\. am|usdf|region|reg [0-9]|\b
+> rc\b") ///
+>     & !ustrregexm(cx, "us dressage finals|national|cblm|\bshac\b|ecrc|riders cup")
+
+. gen byte usfin = strpos(cx, "us dressage finals") | strpos(sn, "us dressage finals")
+
+. gen rl = .
+(659,396 missing values generated)
+
+. gen byte excl = ustrregexm(cx, "equitation|\bseat\b|pas de|quadrille|materiale|young hor
+> se|developing|dsb|breed|in.hand|\bhack\b")
+
+. replace rl = 8 if missing(rl) & !excl & ustrregexm(cx, "grand prix|\bgp\b")
+(21,946 real changes made)
+
+. replace rl = 7 if missing(rl) & !excl & ustrregexm(cx, "\bint(?:ermediaire|ermediate|\.)
+> ? ?(?:ii|2)\b|\bi-?2\b")
+(6,655 real changes made)
+
+. replace rl = 6 if missing(rl) & !excl & ustrregexm(cx, "\bint(?:ermediaire|ermediate|\.)
+> ? ?(?:i|1)\b|\bi-?1\b")
+(18,386 real changes made)
+
+. replace rl = 5 if missing(rl) & !excl & ustrregexm(cx, "prix st|\bpsg\b|st\.? georg")
+(40,380 real changes made)
+
+. replace rl = 4 if missing(rl) & !excl & ustrregexm(cx, "fourth|\b4th\b")
+(55,295 real changes made)
+
+. replace rl = 3 if missing(rl) & !excl & ustrregexm(cx, "third|\b3rd\b")
+(81,586 real changes made)
+
+. replace rl = 2 if missing(rl) & !excl & ustrregexm(cx, "second|\b2nd\b")
+(76,174 real changes made)
+
+. replace rl = 1 if missing(rl) & !excl & ustrregexm(cx, "first|\b1st\b")
+(125,744 real changes made)
+
+. replace rl = 0 if missing(rl) & !excl & ustrregexm(cx, "training|\btr\b")
+(119,667 real changes made)
+
+. gen season = year(date)                   // regionals run Aug-Oct, inside one calendar 
+> year
+
+. tempfile allr hist reg firsts
+
+. quietly save `allr'
+
+. * Shares of Third-PSG among regionals and Finals rides with a level, 2025-2026
+. foreach g in champs usfin {
+  2.     quietly count if `g' & inlist(season, 2025, 2026) & !missing(rl)
+  3.     local n_`g' = r(N)
+  4.     quietly count if `g' & inlist(season, 2025, 2026) & inrange(rl, 3, 5)
+  5.     local sh_`g' = r(N) / `n_`g''
+  6. }
+
+. * first ride at each of Third, Fourth, PSG (any class)
+. keep if inrange(lvn, 3, 5)
+(497,606 observations deleted)
+
+. collapse (min) first = date, by(rk lvn)
+
+. rename lvn U
+
+. quietly save `firsts'
+
+. * rides that can count toward the MER
+. use `allr', clear
+
+. keep if !missing(lvn) & !champ
+(159,058 observations deleted)
+
+. keep rk date lvn pct mertest nj judge1
+
+. quietly save `hist'
+
+. * regionals rides
+. use `allr', clear
+
+. keep if champ & inrange(rl, 3, 8) & !ustrregexm(cx, "junior|young rider|\bjy\b|children|
+> pony|para|special")
+(651,699 observations deleted)
+
+. duplicates drop rk hk rl show, force
+
+Duplicates in terms of rk hk rl show
+
+(1,082 observations deleted)
+
+. gen regno = ustrregexs(1) if ustrregexm(sn, "(?:region|reg)\s*([0-9])")
+
+. keep rk date rl season pct regno
+
+. rename (date rl pct) (rd U rpct)
+
+. gen long id = _n
+
+. gen double rd8 = mdy(month(rd), day(rd), year(rd) - 8)
+
+. replace rd8 = mdy(2, 28, year(rd) - 8) if missing(rd8)
+(0 real changes made)
+
+. quietly save `reg'
+
+. joinby rk using `hist', unmatched(master)
+
+. quietly {
+
+. merge 1:1 id using `reg', assert(match) nogenerate
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             6,615  
+    -----------------------------------------
+
+. gen okc = panels + noj + newj
+
+. gen byte mer  = (panels >= 1 & okc >= 2) | okc >= 3
+
+. gen byte seen = n_before >= 10
+
+. keep if inlist(season, 2025, 2026) & inrange(U, 3, 5)
+(5,296 observations deleted)
+
+. merge m:1 rk U using `firsts', keep(master match) nogenerate
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             5
+        from master                         5  
+        from using                          0  
+
+    matched                             1,314  
+    -----------------------------------------
+
+. gen byte new = missing(first) | rd - first < 365
+
+. quietly count
+
+. display "Third-PSG regionals rides 2025-2026: " r(N)
+Third-PSG regionals rides 2025-2026: 1319
+
+. egen tagr = tag(rk)
+
+. quietly count if tagr
+
+. display "riders: " r(N)
+riders: 796
+
+. tabstat new, stat(mean) format(%5.3f)
+
+    variable |      mean
+-------------+----------
+         new |     0.208
+------------------------
+
+. gen byte nomer = !mer
+
+. tabstat nomer, by(new) stat(n mean) format(%5.3f)
+
+Summary for variables: nomer
+     by categories of: new 
+
+     new |         N      mean
+---------+--------------------
+       0 |  1045.000     0.052
+       1 |   274.000     0.270
+---------+--------------------
+   Total |  1319.000     0.097
+------------------------------
+
+. tabstat nomer if seen, by(new) stat(n mean) format(%5.3f)
+
+Summary for variables: nomer
+     by categories of: new 
+
+     new |         N      mean
+---------+--------------------
+       0 |  1012.000     0.041
+       1 |   157.000     0.134
+---------+--------------------
+   Total |  1169.000     0.053
+------------------------------
+
+. quietly summarize mer if !new & seen
+
+. local r_lo = 1 - r(mean)
+
+. quietly summarize mer if !new
+
+. local r_hi = 1 - r(mean)
+
+. display "established riders at regionals without the MER: " %5.3f `r_lo' " (seen well) -
+>  " %5.3f `r_hi' " (all)"
+established riders at regionals without the MER: 0.041 (seen well) - 0.052 (all)
+
+. tabstat rpct if !new, by(mer) stat(median) format(%5.2f)
+
+Summary for variables: rpct
+     by categories of: mer 
+
+     mer |       p50
+---------+----------
+       0 |     60.88
+       1 |     64.38
+---------+----------
+   Total |     64.25
+--------------------
+
+. * Typical score of established riders seen well at regionals (chart 2): median of all
+. * their tests at that level in the 8 years before the regionals ride; one row per
+. * rider and level (their first regionals ride there).
+. * Expect: without the MER 56.4% / 41.0% / 2.6% (39); with it 5.7% / 28.5% / 65.8% (775).
+. tempfile rs
+
+. preserve
+
+.     keep if !new & seen
+(307 observations deleted)
+
+.     sort rk U rd id
+
+.     by rk U: keep if _n == 1
+(198 observations deleted)
+
+.     keep id rk U rd rd8 mer
+
+.     quietly save `rs'
+
+.     use rk date lvn pct using `allr', clear
+
+.     keep if inrange(lvn, 3, 5)
+(497,606 observations deleted)
+
+.     rename lvn U
+
+.     joinby rk U using `rs'
+
+.     keep if date < rd & date >= rd8
+(3,172 observations deleted)
+
+.     collapse (median) med = pct (first) mer, by(id)
+
+.     gen byte band = cond(med < 60, 1, cond(med < 63, 2, 3))
+
+.     tab band mer, column nofreq
+
+           |      (first) mer
+      band |         0          1 |     Total
+-----------+----------------------+----------
+         1 |     56.41       5.69 |      8.13 
+         2 |     41.03      28.46 |     29.06 
+         3 |      2.56      65.85 |     62.81 
+-----------+----------------------+----------
+     Total |    100.00     100.00 |    100.00 
+
+.     gen byte grp = 3
+
+.     quietly save "$data/reg_scores.dta", replace
+
+. restore
+
+. tempfile e
+
+. * Riders: we see only some of the 9 regionals each season; project to all 9
+. * (assumes the missing regions look like the ones we see).
+. preserve
+
+.     egen tagreg = tag(season regno) if regno != ""
+
+.     bysort season: egen nreg = total(tagreg)
+
+.     keep if !new
+(274 observations deleted)
+
+.     keep rk season mer nreg
+
+.     quietly save `e'
+
+.     collapse (min) mer (first) nreg, by(season rk)
+
+.     gen byte nm = !mer
+
+.     collapse (sum) nm (first) nreg, by(season)
+
+.     gen nm9 = nm * 9 / nreg
+
+.     list season nreg nm nm9, noobs
+
+  +-------------------------------+
+  | season   nreg   nm        nm9 |
+  |-------------------------------|
+  |   2025      6   23       34.5 |
+  |   2026      7   30   38.57143 |
+  +-------------------------------+
+
+.     quietly summarize nm9
+
+.     display "established riders without the MER per season, all 9 regions: " %4.0f r(mea
+> n) " (all), " %4.0f r(mean) * `r_lo' / `r_hi' " (seen-well version)"
+established riders without the MER per season, all 9 regions:   37 (all),   29 (seen-well 
+> version)
+
+.     global REGN_HI = r(mean)
+
+.     global REGN_LO = r(mean) * `r_lo' / `r_hi'
+
+. restore
+
+. * Finals riders at Third-PSG who were established riders at regionals the same season
+. use `allr', clear
+
+. keep if usfin & inlist(season, 2025, 2026) & inrange(rl, 3, 5)
+(658,757 observations deleted)
+
+. keep rk season
+
+. duplicates drop
+
+Duplicates in terms of all variables
+
+(334 observations deleted)
+
+. joinby rk season using `e'
+
+. collapse (min) mer, by(rk season)
+
+. quietly summarize mer
+
+. local fin_hi = 1 - r(mean)
+
+. display "established Finals riders without the MER: " %5.3f `fin_hi' " (n = " r(N) ")"
+established Finals riders without the MER: 0.020 (n = 196)
+
+. * money
+. quietly import delimited using "$raw/xwalks/xwalk_990_revenue_lines.csv", clear varnames
+> (1) case(lower)
+
+. quietly summarize amount if org == "USDF" & fy == 2026 & line == "REGIONAL CHAMPIONSHIPS
+> "
+
+. local reg = r(sum)
+
+. quietly summarize amount if org == "USDF" & fy == 2026 & line == "US DRESSAGE FINALS"
+
+. local fin = r(sum)
+
+. quietly import delimited using "$raw/xwalks/xwalk_990_usef_usdf.csv", clear varnames(1) 
+> case(lower)
+
+. quietly summarize revenue if org == "USDF" & fy == 2026
+
+. local rev = r(mean)
+
+. local a_lo = `sh_champs' * `r_lo' * `reg' + `sh_usfin' * `fin_hi' * `fin'
+
+. local a_hi = `sh_champs' * `r_hi' * `reg' + `sh_usfin' * `fin_hi' * `fin'
+
+. display "Third-PSG share: regionals " %5.3f `sh_champs' ", Finals " %5.3f `sh_usfin'
+Third-PSG share: regionals 0.363, Finals 0.336
+
+. display "USDF at stake: $" %7.0fc `a_lo' " - $" %7.0fc `a_hi' " (" %3.1f 100 * `a_lo' / 
+> `rev' "-" %3.1f 100 * `a_hi' / `rev' "% of revenue)"
+USDF at stake: $ 13,520 - $ 15,606 (0.2-0.3% of revenue)
+
+. global REG_LO = `a_lo'                    // for chart 3b (F.11)
+
+. global REG_HI = `a_hi'
+
+. 
 . 
 . global BG    "246 243 235"
 
@@ -6119,173 +6967,286 @@ number of observations (_N) was 0, now 1
 
 . 
 . * ---- F.8  Marginal riders chart 1: who would the MER affect? -----------------------
+. * Three groups of bars: eventing (USEA's proposal), dressage observed (proposed rule,
+. * 2015-2026 move-ups, riders seen well) and dressage generous (any two 63s on Tests
+. * 2/3, any judges, 2021-2026 move-ups). No bar where fewer than 20 riders are seen well.
 . use "$data/marginal.dta", clear
 
-. collapse (mean) allr = nomer, by(U)
-
-. tempfile all
-
-. quietly save `all'
-
-. use "$data/marginal.dta", clear
+. append using "$data/marginal_fei.dta"
 
 . keep if seen
-(6,407 observations deleted)
+(11,211 observations deleted)
 
-. collapse (mean) seen = nomer, by(U)
+. preserve
 
-. merge 1:1 U using `all', nogenerate
+.     keep if inrange(cy, 2021, 2026)
+(321 observations deleted)
+
+.     collapse (mean) gsh = no_two63 (count) n_gen = no_two63, by(U)
+
+.     tempfile g26
+
+.     quietly save `g26'
+
+. restore
+
+. collapse (mean) obs = nomer (count) n_obs = nomer, by(U)
+
+. merge 1:1 U using `g26', nogenerate
 (label U already defined)
 
     Result                           # of obs.
     -----------------------------------------
     not matched                             0
-    matched                                 3  
+    matched                                 6  
     -----------------------------------------
 
-. replace seen = 100 * seen
-(3 real changes made)
+. replace n_gen = 0 if missing(n_gen)
+(0 real changes made)
 
-. replace allr = 100 * allr
-(3 real changes made)
+. replace gsh = . if n_gen < 20
+(0 real changes made)
 
-. gen sport = 2
+. expand 2
+(6 observations created)
 
-. gen pos = 8 - U          // 5 = 2nd->3rd ... 3 = 4th->PSG
+. bysort U: gen byte grp = _n + 1                 // 2 = observed, 3 = generous
 
-. set obs 6
-number of observations (_N) was 3, now 6
+. gen val = 100 * cond(grp == 2, obs, gsh)
 
-. replace sport = 1 in 4/6
-(3 real changes made)
+. gen nn  = cond(grp == 2, n_obs, n_gen)
 
-. replace pos = 10 in 4
-(1 real change made)
+. gen k   = U - 2
 
-. replace pos = 9 in 5
-(1 real change made)
+. keep U grp k val nn
 
-. replace pos = 8 in 6
-(1 real change made)
+. tempfile dres
 
-. replace seen = 15 in 4
-(1 real change made)
+. quietly save `dres'
 
-. replace seen = 4 in 5
-(1 real change made)
+. clear
 
-. replace seen = 3 in 6
-(1 real change made)
+. input byte grp byte k double val
 
-. replace pos = pos - 1 if sport == 2
-(3 real changes made)
+          grp         k         val
+  1. 1 1 15
+  2. 1 2 4
+  3. 1 3 3
+  4. end
 
-. gen lab = string(seen, "%3.0f") + "%"
+. append using `dres'
+(note: variable k was byte, now float to accommodate using data's values)
 
-. gen alab = string(allr, "%3.0f") + "%"
+. gen pos = 30 - (grp - 1) * 8 - k
 
-. label define pos 10 "Training -> Prelim" 9 "Prelim -> Intermediate" 8 "Intermediate -> A
-> dvanced" ///
->     4 "Second -> Third" 3 "Third -> Fourth" 2 "Fourth -> PSG", replace
+. gen lab = string(val, "%3.0f") + "%" if !missing(val)
+
+. replace lab = "too few riders" if missing(val)
+(0 real changes made)
+
+. gen labx = cond(missing(val), 0, val + 1)
+
+. label define lv 3 "Second -> Third" 4 "Third -> Fourth" 5 "Fourth -> PSG" 6 "PSG -> I-1"
+>  7 "I-1 -> I-2" 8 "I-2 -> GP", replace
+
+. label define ev 1 "Training -> Preliminary" 2 "Preliminary -> Intermediate" 3 "Intermedi
+> ate -> Advanced", replace
+
+. capture label drop pos
+
+. quietly levelsof pos, local(ps)
+
+. foreach p of local ps {
+  2.     quietly summarize grp if pos == `p', meanonly
+  3.     local g = r(mean)
+  4.     if `g' == 1 {
+  5.         quietly summarize k if pos == `p', meanonly
+  6.         local t : label ev `=r(mean)'
+  7.     }
+  8.     else {
+  9.         quietly summarize U if pos == `p', meanonly
+ 10.         local t : label lv `=r(mean)'
+ 11.         quietly summarize nn if pos == `p', meanonly
+ 12.         local t "`t' (`=r(mean)')"
+ 13.     }
+ 14.     label define pos `p' "`t'", add
+ 15. }
 
 . label values pos pos
 
-. twoway (bar seen pos if sport == 1, horizontal barwidth(0.6) color("$SAND"))            
+. twoway (bar val pos if grp == 1, horizontal barwidth(0.65) color("$SAND"))              
 >       ///
->        (bar seen pos if sport == 2, horizontal barwidth(0.6) color("$GREEN"))           
+>        (bar val pos if grp == 2, horizontal barwidth(0.65) color("$GREEN"))             
 >       ///
->        (scatter pos seen, msymbol(none) mlabel(lab) mlabpos(3) mlabcolor("$INK") mlabsiz
-> e(small)) ///
->        (scatter pos allr if sport == 2, msymbol(O) mcolor("$TERRA") mlabel(alab) mlabpos
-> (3) mlabcolor("$TERRA") mlabsize(vsmall)), ///
->     ylabel(10 9 8 4 3 2, valuelabel angle(0) labcolor("$INK") noticks nogrid) yscale(ran
-> ge(1.5 11.5) lcolor(none)) ///
+>        (bar val pos if grp == 3, horizontal barwidth(0.65) color("$GREEN%50"))          
+>       ///
+>        (scatter pos labx, msymbol(none) mlabel(lab) mlabpos(3) mlabcolor("$INK") mlabsiz
+> e(small)), ///
+>     ylabel(`ps', valuelabel angle(0) labcolor("$INK") labsize(small) noticks nogrid) ysc
+> ale(lcolor(none)) ///
 >     ytitle("") xlabel(0(20)100, labcolor("$GREY") noticks glcolor("$GRID")) xscale(range
 > (0 100) lcolor("$RULE")) ///
->     xtitle("Riders moving up without the MER (%)", color("$GREY") size(small))          
+>     xtitle("Riders moving up without the MER (%; riders seen well in brackets)", color("
+> $GREY") size(small)) ///
+>     text(29.6 0 "EVENTING (rule started 2023)", placement(e) color("$GREY") size(small))
 >      ///
->     text(11 0 "EVENTING (rule started 2023)", placement(e) color("$GREY") size(small))  
->      ///
->     text(5 0 "DRESSAGE (proposed)", placement(e) color("$GREY") size(small))            
->     ///
->     title(`"{fontface "Lora":Who would the MER affect?}"', size(vlarge) color("$INK") po
-> s(11) justification(left)) ///
+>     text(21.6 0 "DRESSAGE, observed (2015-2026)", placement(e) color("$GREY") size(small
+> ))   ///
+>     text(13.6 0 "DRESSAGE, generous (2021-2026)", placement(e) color("$GREY") size(small
+> ))        ///
+>     title(`"{fontface "Lora":Dressage's MER would affect far more riders than eventing's
+> }"', size(vlarge) color("$INK") pos(11) justification(left)) ///
 >     subtitle("Share of riders moving up who did NOT already have the new MER", size(medi
 > um) color("$GREY") pos(11) justification(left)) ///
 >     note("Eventing: USEA's rule proposal (fewer than 6 MERs, before the rule). Dressage:
->  2015-2026 move-ups;" ///
->          "bars = riders seen well (10+ tests at the level below); dots = everyone in the
-> se data.", size(vsmall) color("$GREY") pos(7)) ///
->     caption(`"{fontface "Lora":Eventing's MER affected a few riders. Dressage's would af
-> fect about half of them.}"', size(medium) color("$TERRA") pos(7)) ///
+>  riders seen well (10+ tests at the level below)." ///
+>          "Observed = proposed rule, 2015-2026 move-ups. Generous = any two 63%+ (Tests 2
+> /3 below FEI), any judges, 2021-2026 move-ups; no bar under 20 riders.", size(vsmall) co
+> lor("$GREY") pos(7)) ///
 >     legend(off) graphregion(color("$BG")) plotregion(color("$BG") lcolor(none)) xsize(12
 > .8) ysize(7.2)
 
 . quietly graph export "$figs/1_who_would_the_mer_affect.png", replace width(1920)
 
+. graph drop _all
+
 . 
 . * ---- F.9  Marginal riders chart 2: how close are they? -----------------------------
+. * Three plain bars, riders WITHOUT the MER, seen well: moving up (J, score at the level
+. * below, 2015-2026 move-ups), already at the level in 2025 (K2.2, score at that level)
+. * (Regionals bar dropped Dec 23 at the author's request; K2.4 still reports it.)
+. * Expect: moving up 42% / 47% / 10% (718); already at the level 66% / 26% / 8% (358).
 . use "$data/marginal.dta", clear
 
-. keep if seen & !missing(band)
-(6,407 observations deleted)
+. keep if seen & !mer & !missing(band)
+(9,616 observations deleted)
+
+. gen byte grp = 1
+
+. keep grp band
+
+. tempfile cl
+
+. quietly save `cl'
+
+. use "$data/est_levels.dta", clear
+
+. keep if seen & !mer & !missing(band)
+(2,028 observations deleted)
+
+. gen byte grp = 2
+
+. keep grp band
+
+. append using `cl'
+(label band already defined)
+
+. quietly save `cl', replace
+
+. use `cl', clear
 
 . gen one = 1
 
-. collapse (sum) n = one, by(mer band)
+. collapse (sum) n = one, by(grp band)
 
-. bysort mer: egen tot = total(n)
+. bysort grp: egen tot = total(n)
 
 . gen sh = 100 * n / tot
 
-. gen x = band * 3 + cond(mer, -0.45, 0.45)
+. fillin grp band
 
-. gen lab = string(sh, "%3.0f") + "%"
+. replace sh = 0 if missing(sh)
+(0 real changes made)
 
-. twoway (bar sh x if mer, barwidth(0.9) color("$SAND"))                                  
->      ///
->        (bar sh x if !mer, barwidth(0.9) color("$GREEN"))                                
->      ///
->        (scatter sh x, msymbol(none) mlabel(lab) mlabpos(12) mlabcolor("$INK") mlabsize(s
-> mall)), ///
->     xlabel(3 "Under 60%" 6 "60 to 63%" 9 "63% or more", labcolor("$INK") noticks nogrid)
->  xscale(range(1.5 10.5) lcolor("$RULE")) ///
->     xtitle("Typical score at the level below", color("$GREY") size(small))              
->     ///
->     ylabel(0(20)100, angle(0) glcolor("$GRID") labcolor("$GREY") noticks) yscale(range(0
->  100) lcolor(none)) ///
->     ytitle("Share of riders (%)", color("$GREY") size(small))                           
->      ///
->     legend(order(1 "Moved up WITH the MER" 2 "Moved up WITHOUT it") ring(0) pos(11) cols
-> (1) region(lcolor(none) fcolor(none)) size(small)) ///
->     title(`"{fontface "Lora":How close are they?}"', size(vlarge) color("$INK") pos(11) 
-> justification(left)) ///
->     subtitle("Typical score at the level below, riders moving up to Third, Fourth or PSG
-> ", size(medium) color("$GREY") pos(11) justification(left)) ///
->     note("2015-2026 move-ups; riders with 10+ tests at the level below. Typical = median
-> .", size(vsmall) color("$GREY") pos(7)) ///
->     caption(`"{fontface "Lora":9 in 10 riders moving up without the MER typically score 
-> under 63 at the level below.}"', size(medium) color("$TERRA") pos(7)) ///
->     graphregion(color("$BG")) plotregion(color("$BG") lcolor(none)) xsize(12.8) ysize(7.
-> 2)
+. bysort grp: egen tot2 = max(tot)
+
+. sort grp band
+
+. by grp: gen double x1 = sum(sh) - sh
+
+. gen double x2 = x1 + sh
+
+. gen double xm = (x1 + x2) / 2
+
+. gen pos = 3 - grp
+
+. gen lab = string(sh, "%3.0f") + "%" if sh >= 5
+
+. replace lab = string(sh, "%3.0f") + "% 63%+" if sh < 5 & sh > 0
+(0 real changes made)
+
+. gen double lx = cond(sh >= 5, xm, 100)
+
+. gen double ly = cond(sh >= 5, pos, pos + 0.45)
+
+. list grp band n tot2 sh, noobs sepby(grp)
+
+  +----------------------------------------+
+  | grp       band     n   tot2         sh |
+  |----------------------------------------|
+  |   1   under 60   304    718   42.33983 |
+  |   1   60 to 63   339    718   47.21449 |
+  |   1        63+    75    718   10.44568 |
+  |----------------------------------------|
+  |   2   under 60   238    358   66.48045 |
+  |   2   60 to 63    93    358   25.97765 |
+  |   2        63+    27    358   7.541899 |
+  +----------------------------------------+
+
+. forvalues g = 1/2 {
+  2.     quietly summarize tot2 if grp == `g', meanonly
+  3.     local n`g' = r(mean)
+  4. }
+
+. label define pos 2 "Moving up (marginal riders) (`n1')" 1 "Already at the level (`n2')",
+>  replace
+
+. label values pos pos
+
+. twoway (rbar x1 x2 pos if band == 1, horizontal barwidth(0.62) color("$TERRA") lcolor("$
+> BG"))  ///
+>        (rbar x1 x2 pos if band == 2, horizontal barwidth(0.62) color("$SAND") lcolor("$B
+> G"))   ///
+>        (rbar x1 x2 pos if band == 3, horizontal barwidth(0.62) color("$GREEN") lcolor("$
+> BG"))  ///
+>        (scatter ly lx if sh >= 5 & band != 2, msymbol(none) mlabel(lab) mlabpos(0) mlabc
+> olor(white) mlabsize(medsmall)) ///
+>        (scatter ly lx if sh >= 5 & band == 2, msymbol(none) mlabel(lab) mlabpos(0) mlabc
+> olor("$INK") mlabsize(medsmall)) ///
+>        (scatter ly lx if sh < 5 & sh > 0, msymbol(none) mlabel(lab) mlabpos(9) mlabcolor
+> ("$GREY") mlabsize(small)), ///
+>     ylabel(1/2, valuelabel angle(0) labcolor("$INK") labsize(small) noticks nogrid) ysca
+> le(range(0.4 2.6) lcolor(none)) ytitle("") ///
+>     xlabel(0 "0%" 20 "20%" 40 "40%" 60 "60%" 80 "80%" 100 "100%", labcolor("$GREY") noti
+> cks nogrid) xscale(range(0 100) lcolor("$RULE")) ///
+>     xtitle("Share of riders without the MER, by typical score: under 60% / 60-63% / 63%+
+>  (riders seen well in brackets)", color("$GREY") size(small)) ///
+>     title(`"{fontface "Lora":Most riders without the MER score under 63%}"', size(vlarge
+> ) color("$INK") pos(11) justification(left)) ///
+>     subtitle("Typical score of riders WITHOUT the MER at Third, Fourth or PSG", size(med
+> ium) color("$GREY") pos(11) justification(left)) ///
+>     note("Riders seen well (10+ tests at the level below). Typical = median score. Movin
+> g up: 2015-2026, score at the level below." ///
+>          "Already at the level: rode it a year or more before 2025, score at that level.
+> ", size(vsmall) color("$GREY") pos(7)) ///
+>     legend(off) graphregion(color("$BG")) plotregion(color("$BG") lcolor(none)) xsize(12
+> .8) ysize(6.4)
 
 . quietly graph export "$figs/2_how_close.png", replace width(1920)
 
 . graph drop _all
 
 . 
-. 
-. 
-. * ---- F.10  Marginal riders chart 3: could USDF and USEF gain or lose? (band, section K
-> ) ----
-. * Net change per year = chasing gain - loss from riders who stop. Chase: riders at 60-63
-. * (44% of those without the MER) ride 5 extra shows (10 tests): show fees 5 x $290;
+. * ---- F.10  Marginal riders chart 3: could USDF and USEF gain or lose? (section K) ----
+. * Dot plot: for each scenario, a dot at the low estimate (USEF's share of riders without
+. * the MER, 26.8%) and at the high one (ours, $SEEN), joined by a line. Chase: riders at
+. * 60-63 ($NEAR of those without the MER) ride 5 extra shows (10 tests): show fees 5 x $2
+> 90;
 . * USEF drug fee 5 x $25 + USDF test fee 10 x (USDF competitions revenue FY2026 / rides).
-. * Stop: show fees $1,409; USDF + USEF dues $200 + drug fee + USDF test fees (about $347)
-> .
-. * Expect at 11% stop, ours (USEF): nobody chases -90k (-51k) show fees, -22k (-12k)
-. *   USDF+USEF; riders chase +281k (+158k), +16k (+9k). At 50% stop, nobody chases:
-. *   USDF+USEF -101k (-57k).
+. * Stop: tests x $145; USDF + USEF dues $200 + drug fee + USDF test fees.
+. * Expect (USDF+USEF / show fees, $k): chase +20 to +34 / +185 to +316; chase and 11.8%
+. *   stop +9 to +15 / +143 to +244; 11.8% stop -11 to -19 / -42 to -72; 1 in 4 -23 to -39
+. *   / -89 to -151; half -46 to -78 / -177 to -303.
 . use "$data/hit_band.dta", clear
 
 . local up = up_nat[1]
@@ -6297,7 +7258,7 @@ number of observations (_N) was 3, now 6
 
 . quietly summarize amount if org == "USDF" & fy == 2026 & line == "COMPETITIONS"
 
-. local usdf_t = r(mean) / 85784
+. local usdf_t = r(mean) / $PUB
 
 . local l_fee = `tp' * 145
 
@@ -6307,104 +7268,123 @@ number of observations (_N) was 3, now 6
 
 . local g_org = 5 * 25 + 10 * `usdf_t'
 
-. display "per rider who stops: show fees $" %6.0f `l_fee' ", USDF+USEF $" %5.0f `l_org' "
-> ; per rider who chases: $" %6.0f `g_fee' ", $" %5.0f `g_org'
-per rider who stops: show fees $  1367, USDF+USEF $  342; per rider who chases: $  1450, $
->   151
+. local seenp = strtrim(string(100 * $SEEN, "%3.0f"))
+
+. local upr   = strtrim(string(round(`up', 10), "%6.0fc"))
+
+. local tpd   = strtrim(string(`tp', "%4.1f"))
+
+. local qb    = $QBAD / 100
 
 . clear
 
-. set obs 51
-number of observations (_N) was 0, now 51
+. input byte row double(chase stop)
 
-. gen q = (_n - 1) / 100
+          row       chase        stop
+  1. 1 0 0
+  2. 2 1 0
+  3. 3 1 -1
+  4. 4 0 -1
+  5. 5 0 .25
+  6. 6 0 .5
+  7. end
 
-. gen x = 100 * q
+. replace stop = `qb' if stop == -1
+(2 real changes made)
+
+. gen pos = 7 - row
+
+. label define sc 6 "Nothing changes" 5 "Riders near 63% show more" 4 "Some show more, 12 
+> in 100 quit" ///
+>     3 "12 in 100 quit (as after a bad year)" 2 "1 in 4 quit" 1 "Half quit", replace
+
+. label values pos sc
 
 . foreach v in fee org {
-  2.     foreach c in 0 1 {
-  3.         gen `v'`c'_lo = (`c' * .44 * .268 * `up' * `g_`v'' - q * .268 * `up' * `l_`v'
-> ') / 1000
-  4.         gen `v'`c'_hi = (`c' * .44 * .477 * `up' * `g_`v'' - q * .477 * `up' * `l_`v'
-> ') / 1000
-  5.     }
+  2.     gen double `v'_lo = (chase * $NEAR * .268 * `up' * `g_`v'' - stop * .268 * `up' *
+>  `l_`v'') / 1000
+  3.     gen double `v'_hi = (chase * $NEAR * $SEEN * `up' * `g_`v'' - stop * $SEEN * `up'
+>  * `l_`v'') / 1000
+  4.     gen `v'_lab = cond(row == 1, "no change", ///
+>         cond(`v'_hi > 0, "+$" + string(`v'_lo, "%4.0f") + "k to +$" + string(`v'_hi, "%4
+> .0f") + "k", ///
+>         "-$" + string(-`v'_lo, "%4.0f") + "k to -$" + string(-`v'_hi, "%4.0f") + "k"))
+  5.     gen `v'_lx = cond(`v'_hi > 0, max(`v'_lo, `v'_hi), min(`v'_lo, `v'_hi))
   6. }
 
-. list x fee0_lo fee0_hi fee1_lo fee1_hi org0_lo org0_hi org1_lo org1_hi if inlist(x, 11, 
-> 50), noobs
+. format fee_lo fee_hi fee_lx org_lo org_hi org_lx %6.0f
 
-  +----------------------------------------------------------------------------+
-  |  x |   fee0_lo |   fee0_hi |   fee1_lo |   fee1_hi |   org0_lo |   org0_hi |
-  | 11 | -49.44345 | -88.00196 |  160.3323 |  285.3676 | -12.37442 | -22.02463 |
-  |----------------------------------------------------------------------------|
-  |                org1_lo              |                org1_hi               |
-  |               9.436561              |               16.79567               |
-  +----------------------------------------------------------------------------+
+. list pos org_lo org_hi fee_lo fee_hi, noobs sep(0)
 
-  +----------------------------------------------------------------------------+
-  |  x |   fee0_lo |   fee0_hi |   fee1_lo |   fee1_hi |   org0_lo |   org0_hi |
-  | 50 |  -224.743 | -400.0089 | -14.96719 | -26.63936 | -56.24738 | -100.1119 |
-  |----------------------------------------------------------------------------|
-  |                org1_lo              |                org1_hi               |
-  |              -34.43639              |              -61.29165               |
-  +----------------------------------------------------------------------------+
+  +--------------------------------------------------------------------------+
+  |                                  pos   org_lo   org_hi   fee_lo   fee_hi |
+  |--------------------------------------------------------------------------|
+  |                      Nothing changes        0        0        0        0 |
+  |            Riders near 63% show more       20       34      185      316 |
+  |       Some show more, 12 in 100 quit        9       15      143      244 |
+  | 12 in 100 quit (as after a bad year)      -11      -19      -42      -72 |
+  |                          1 in 4 quit      -23      -39      -89     -151 |
+  |                            Half quit      -46      -78     -177     -303 |
+  +--------------------------------------------------------------------------+
 
-. foreach v in fee org {
+. foreach v in org fee {
   2.     if "`v'" == "fee" {
   3.         local ttl "Show fees (mostly to show managers)"
-  4.         local yl `"-400 "-\$400k" -200 "-\$200k" 0 "\$0" 200 "+\$200k" 400 "+\$400k""
+  4.         local xl `"-300 "-\$300k" -150 "-\$150k" 0 "\$0" 150 "+\$150k" 300 "+\$300k""
 > '
-  5.         local yr "-450 450"
-  6.     }
-  7.     else {
-  8.         local ttl "USDF + USEF (dues, drug fees, test fees)"
-  9.         local yl `"-120 "-\$120k" -80 "-\$80k" -40 "-\$40k" 0 "\$0" 40 "+\$40k""'
- 10.         local yr "-120 60"
- 11.     }
- 12.     twoway (rarea `v'0_lo `v'0_hi x, color("$TERRA%25") lwidth(none))                
->        ///
->            (line `v'0_hi x, lcolor("$TERRA") lwidth(medthick))                          
->     ///
->            (line `v'0_lo x, lcolor("$TERRA") lwidth(medthick) lpattern(dash))           
->     ///
->            (rarea `v'1_lo `v'1_hi x, color("$GREEN%25") lwidth(none))                   
->     ///
->            (line `v'1_hi x, lcolor("$GREEN") lwidth(medthick))                          
->     ///
->            (line `v'1_lo x, lcolor("$GREEN") lwidth(medthick) lpattern(dash)),          
->     ///
->         yline(0, lcolor("$INK")) xline($QBAD, lcolor("$GREY") lpattern(dot))            
->      ///
->         ylabel(`yl', angle(0) glcolor("$GRID") labcolor("$GREY") noticks)               
->     ///
->         yscale(range(`yr') lcolor(none)) ytitle("Change per year (\$ thousands)", color(
-> "$GREY") size(small)) ///
->         xlabel(0 "0%" 10 "10%" 20 "20%" 30 "30%" 40 "40%" 50 "50%", labcolor("$GREY") no
-> ticks nogrid) ///
->         xtitle("Share of riders without the MER who stop showing", color("$GREY") size(s
-> mall)) ///
+  5.         local xr "-345 470"
+  6.         local yl "ylabel(none)"
+  7.     }
+  8.     else {
+  9.         local ttl "USDF + USEF"
+ 10.         local xl `"-75 "-\$75k" -50 "-\$50k" -25 "-\$25k" 0 "\$0" 25 "+\$25k" 50 "+\$
+> 50k""'
+ 11.         local xr "-92 62"
+ 12.         local yl "ylabel(1/6, valuelabel angle(0) labcolor("$GREY") labsize(small) no
+> ticks nogrid)"
+ 13.     }
+ 14.     twoway (rspike `v'_lo `v'_hi pos if `v'_hi > 0, horizontal lcolor("$GREEN") lwidt
+> h(medthick)) ///
+>            (rspike `v'_lo `v'_hi pos if `v'_hi < 0, horizontal lcolor("$TERRA") lwidth(m
+> edthick)) ///
+>            (scatter pos `v'_lo if `v'_hi > 0, msymbol(Oh) msize(medium) mlwidth(medthick
+> ) mcolor("$GREEN"))           ///
+>            (scatter pos `v'_hi if `v'_hi > 0, msymbol(Oh) msize(medium) mlwidth(medthick
+> ) mcolor("$GREEN"))           ///
+>            (scatter pos `v'_lo if `v'_hi < 0, msymbol(Oh) msize(medium) mlwidth(medthick
+> ) mcolor("$TERRA"))           ///
+>            (scatter pos `v'_hi if `v'_hi < 0, msymbol(Oh) msize(medium) mlwidth(medthick
+> ) mcolor("$TERRA"))           ///
+>            (scatter pos `v'_lo if row == 1, msymbol(Oh) msize(medium) mlwidth(medthick) 
+> mcolor("$GREY"))              ///
+>            (scatter pos `v'_lx if `v'_hi > 0 | row == 1, msymbol(none) mlabel(`v'_lab) m
+> labpos(3) mlabcolor("$INK") mlabsize(small)) ///
+>            (scatter pos `v'_lx if `v'_hi < 0, msymbol(none) mlabel(`v'_lab) mlabpos(9) m
+> labcolor("$INK") mlabsize(small)), ///
+>         xline(0, lcolor("$INK")) `yl' yscale(range(0.5 6.5) lcolor(none)) ytitle("")    
+>          ///
+>         xlabel(`xl', labcolor("$GREY") noticks glcolor("$GRID")) xscale(range(`xr') lcol
+> or("$RULE")) ///
+>         xtitle("Change per year", color("$GREY") size(small))                           
+>           ///
 >         title("`ttl'", size(medsmall) color("$INK") pos(11) justification(left))        
->    ///
->         legend(on order(5 "riders at 60-63 chase" 2 "nobody chases") rows(1) pos(12) reg
-> ion(lcolor(none) fcolor(none)) size(small)) ///
->         graphregion(color("$BG")) plotregion(color("$BG") lcolor(none)) name(`v', replac
-> e) nodraw
- 13. }
+>           ///
+>         legend(off) graphregion(color("$BG")) plotregion(color("$BG") lcolor(none)) name
+> (`v', replace) nodraw
+ 15. }
 
-. graph combine fee org, cols(2) imargin(small)                                           
+. graph combine org fee, cols(2) imargin(small)                                           
 >     ///
->     title(`"{fontface "Lora":Could USDF and USEF gain or lose?}"', size(vlarge) color("$
-> INK") pos(11) justification(left) span) ///
->     subtitle("Change in money each year, depending on what riders moving up without the 
-> MER do", size(medium) color("$GREY") pos(11) justification(left) span) ///
->     note("Band: low end = USEF's own share of riders without the MER (27%), high end = m
-> ine (48%), of about 1,220 riders moving up nationally in 2025." ///
->          "Stop: about 9.5 tests at \$145, USDF + USEF dues \$200, \$25 USEF drug fee per
->  show. Chase: riders at 60-63 ride 5 extra shows (\$290 each). One year's riders only.",
->  size(vsmall) color("$GREY") pos(7) span) ///
->     caption(`"{fontface "Lora":Depending on what riders do, USDF and USEF could gain or 
-> lose, but only up to about \$0.1M a year.}"', size(medium) color("$TERRA") pos(7) span) 
-> ///
+>     title(`"{fontface "Lora":Riders moving up alone: under \$0.1M a year either way}"', 
+> size(vlarge) color("$INK") pos(11) justification(left) span) ///
+>     subtitle("What USDF and USEF (and show managers) would gain or lose each year, depen
+> ding on what riders without the MER do", size(medium) color("$GREY") pos(11) justificati
+> on(left) span) ///
+>     note("Each line runs from USEF's own share of riders without the MER (27%) to mine (
+> `seenp'%), of about `upr' riders moving up nationally in 2025." ///
+>          "Stop: about `tpd' tests at \$145, USDF + USEF dues \$200, \$25 USEF drug fee p
+> er show. Chase: 5 extra shows at \$290 each. One year's riders only.", size(vsmall) colo
+> r("$GREY") pos(7) span) ///
 >     graphregion(color("$BG")) xsize(12.8) ysize(7.2)
 
 . quietly graph export "$figs/3_how_big_the_hit.png", replace width(1920)
@@ -6412,11 +7392,198 @@ number of observations (_N) was 0, now 51
 . graph drop _all
 
 . 
+. * ---- F.11  Marginal riders chart 3b: who else could the MER reach? (K2.3, K2.4) ------
+. * Same look as F.10. Rows: nothing changes; riders near 63% chase (movers, already at th
+> e
+. * level, both); 11.8% quit; half quit; regionals (USDF+USEF panel only). Each line runs
+. * from the low to the high estimate (movers: USEF's share vs ours; already at the level:
+. * seen well vs everyone). Expect ($k, USDF+USEF / show fees): chase both +38 to +60 /
+. * +353 to +558; 11.8% both -27 to -42 / -94 to -147; half both -114 to -177 / -397 to -6
+> 21;
+. * regionals -13.5 to -15.6 (USDF only).
+. use "$data/groups.dta", clear
+
+. keep group stop fees_lo_k fees_hi_k org_lo_k org_hi_k
+
+. foreach v in fees_lo_k fees_hi_k org_lo_k org_hi_k {
+  2.     replace `v' = -`v'
+  3. }
+(6 real changes made)
+(6 real changes made)
+(6 real changes made)
+(6 real changes made)
+
+. preserve
+
+.     collapse (sum) fees_lo_k fees_hi_k org_lo_k org_hi_k, by(stop)
+
+.     gen group = "both"
+
+.     tempfile both
+
+.     quietly save `both'
+
+. restore
+
+. append using `both'
+(note: variable fees_lo_k was float, now double to accommodate using data's values)
+(note: variable fees_hi_k was float, now double to accommodate using data's values)
+(note: variable org_lo_k was float, now double to accommodate using data's values)
+(note: variable org_hi_k was float, now double to accommodate using data's values)
+
+. gen sk = cond(stop == "chase", 1, cond(stop == "bad year", 2, 3))
+
+. gen gk = cond(group == "movers", 1, cond(group == "established", 2, 3))
+
+. set obs `=_N + 2'
+number of observations (_N) was 9, now 11
+
+. replace sk = 0 in `=_N - 1'
+(1 real change made)
+
+. replace gk = 0 in `=_N - 1'
+(1 real change made)
+
+. foreach v in fees_lo_k fees_hi_k org_lo_k org_hi_k {
+  2.     replace `v' = 0 in `=_N - 1'
+  3. }
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+
+. replace sk = 4 in `=_N'
+(1 real change made)
+
+. replace gk = 1 in `=_N'
+(1 real change made)
+
+. replace org_lo_k = -$REG_LO / 1000 in `=_N'
+(1 real change made)
+
+. replace org_hi_k = -$REG_HI / 1000 in `=_N'
+(1 real change made)
+
+. gen pos = cond(sk == 0, 19, cond(sk == 4, 7, 20 - ((sk - 1) * 4 + gk + 1)))
+
+. sort pos
+
+. list sk gk org_lo_k org_hi_k fees_lo_k fees_hi_k, noobs sep(0)
+
+  +-----------------------------------------------------+
+  | sk   gk   org_lo_k   org_hi_k   fees_l~k   fees_h~k |
+  |-----------------------------------------------------|
+  |  4    1        -14        -16          .          . |
+  |  3    3       -114       -177       -397       -621 |
+  |  3    2        -68        -98       -220       -318 |
+  |  3    1        -46        -78       -177       -303 |
+  |  2    3        -27        -42        -94       -147 |
+  |  2    2        -16        -23        -52        -75 |
+  |  2    1        -11        -19        -42        -72 |
+  |  1    3         38         60        353        558 |
+  |  1    2         18         26        168        242 |
+  |  1    1         20         34        185        316 |
+  |  0    0          0          0          0          0 |
+  +-----------------------------------------------------+
+
+. foreach v in org fees {
+  2.     gen `v'_lab = cond(sk == 0, "no change", cond(`v'_hi_k > 0, "+$" + string(min(`v'
+> _lo_k, `v'_hi_k), "%4.0f") + "k to +$" + string(max(`v'_lo_k, `v'_hi_k), "%4.0f") + "k",
+>  ///
+>         "-$" + string(-max(`v'_lo_k, `v'_hi_k), "%4.0f") + "k to -$" + string(-min(`v'_l
+> o_k, `v'_hi_k), "%4.0f") + "k"))
+  3.     replace `v'_lab = "" if missing(`v'_lo_k)
+  4.     gen double `v'_lx = cond(`v'_hi_k > 0, max(`v'_lo_k, `v'_hi_k), min(`v'_lo_k, `v'
+> _hi_k))
+  5. }
+(0 real changes made)
+(1 real change made)
+(1 missing value generated)
+
+. label define p3b 19 "Nothing changes (nobody quits)" 18 "Near 63% show more: riders movi
+> ng up" 17 "  ... riders already at the level" 16 "  ... total" ///
+>     14 "12 in 100 quit: riders moving up" 13 "  ... riders already at the level" 12 "  .
+> .. total" ///
+>     10 "Half quit: riders moving up" 9 "  ... riders already at the level" 8 "  ... tota
+> l" 7 "Regionals: riders at the level who can't enter", replace
+
+. label values pos p3b
+
+. foreach v in org fees {
+  2.     if "`v'" == "fees" {
+  3.         local ttl "Show fees (mostly to show managers)"
+  4.         local xl `"-600 "-\$600k" -300 "-\$300k" 0 "\$0" 300 "+\$300k" 600 "+\$600k""
+> '
+  5.         local xr "-900 900"
+  6.         local yl "ylabel(none)"
+  7.     }
+  8.     else {
+  9.         local ttl "USDF + USEF"
+ 10.         local xl `"-200 "-\$200k" -100 "-\$100k" 0 "\$0" 100 "+\$100k""'
+ 11.         local xr "-290 190"
+ 12.         local yl "ylabel(19 18 17 16 14 13 12 10 9 8 7, valuelabel angle(0) labcolor(
+> "$GREY") labsize(vsmall) noticks nogrid)"
+ 13.     }
+ 14.     twoway (rspike `v'_lo_k `v'_hi_k pos if `v'_hi_k > 0, horizontal lcolor("$GREEN")
+>  lwidth(medthick)) ///
+>            (rspike `v'_lo_k `v'_hi_k pos if `v'_hi_k < 0, horizontal lcolor("$TERRA") lw
+> idth(medthick)) ///
+>            (scatter pos `v'_lo_k if `v'_hi_k > 0, msymbol(Oh) msize(medium) mcolor("$GRE
+> EN") mlwidth(medthick)) ///
+>            (scatter pos `v'_hi_k if `v'_hi_k > 0, msymbol(Oh) msize(medium) mcolor("$GRE
+> EN") mlwidth(medthick)) ///
+>            (scatter pos `v'_lo_k if `v'_hi_k < 0, msymbol(Oh) msize(medium) mcolor("$TER
+> RA") mlwidth(medthick)) ///
+>            (scatter pos `v'_hi_k if `v'_hi_k < 0, msymbol(Oh) msize(medium) mcolor("$TER
+> RA") mlwidth(medthick)) ///
+>            (scatter pos `v'_lo_k if sk == 0, msymbol(Oh) msize(medium) mcolor("$GREY") m
+> lwidth(medthick)) ///
+>            (scatter pos `v'_lx if `v'_hi_k > 0, msymbol(none) mlabel(`v'_lab) mlabpos(3)
+>  mlabcolor("$INK") mlabsize(vsmall)) ///
+>            (scatter pos `v'_lx if `v'_hi_k < 0 | sk == 0, msymbol(none) mlabel(`v'_lab) 
+> mlabpos(9) mlabcolor("$INK") mlabsize(vsmall)), ///
+>         xline(0, lcolor("$INK")) `yl' yscale(range(6.5 19.5) lcolor(none)) ytitle("")   
+>             ///
+>         xlabel(`xl', labcolor("$GREY") noticks glcolor("$GRID")) xscale(range(`xr') lcol
+> or("$RULE")) ///
+>         xtitle("Change per year", color("$GREY") size(small))                           
+>             ///
+>         title("`ttl'", size(medsmall) color("$INK") pos(11) justification(left))        
+>             ///
+>         legend(off) graphregion(color("$BG")) plotregion(color("$BG") lcolor(none)) name
+> (`v', replace) nodraw
+ 15. }
+
+. local rlo = strtrim(string($REGN_LO, "%3.0f"))
+
+. local rhi = strtrim(string($REGN_HI, "%3.0f"))
+
+. graph combine org fees, cols(2) imargin(small)                                          
+>       ///
+>     title(`"{fontface "Lora":Quit or chase, USDF and USEF gain or lose under $200k in th
+> e first year}"', size(vlarge) color("$INK") pos(11) justification(left) span) ///
+>     subtitle("What USDF and USEF (and show managers) would gain or lose each year, depen
+> ding on what riders without the MER do", size(medium) color("$GREY") pos(11) justificati
+> on(left) span) ///
+>     note("Each line runs from the low to the high estimate (riders moving up: USEF's sha
+> re vs mine; already at the level: riders seen well vs everyone)." ///
+>          "Show more: riders at 60-63% ride 5 extra shows. Regionals = USDF's regionals a
+> nd Finals money (USDF only); the regionals in these data," ///
+>          "projected to all 9 (about `rlo'-`rhi' riders). Partly overlaps with riders who
+>  quit.", size(vsmall) color("$GREY") pos(7) span) ///
+>     graphregion(color("$BG")) xsize(15) ysize(10.5)
+
+. quietly graph export "$figs/3b_who_else.png", replace width(2250)
+
+. graph drop _all
+
+. 
+. 
 . 
 . 
 . log close
       name:  <unnamed>
        log:  ./output/merparts4to8/logs/mer_parts4_8.log
   log type:  text
- closed on:  19 Dec 2026, 14:13:51
+ closed on:  23 Dec 2026, 06:53:36
 ------------------------------------------------------------------------------------------
