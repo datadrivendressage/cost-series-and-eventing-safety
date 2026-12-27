@@ -4,9 +4,9 @@ Code, logs and charts behind the cost series and the eventing safety posts on [d
 
 | Part | Post | Section of the do-file |
 |---|---|---|
-| 4-5 | Eventing after their MER: participation and safety (link to come) | PART 4-5 |
-| 6-7 | Follow the money: USDF and USEF (link to come) | PART 6-7 |
-| 8 | How big a hit could the MER be? (link to come) | PART 8 |
+| 4-5 | [The Eventing MER: Part 1--What happened to participation and move-ups?](https://datadrivendressage.substack.com/p/the-eventing-mer-part-1-what-happened)<br>[The Eventing MER: Part 2--Did Eventing Get Safer?](https://datadrivendressage.substack.com/p/the-eventing-mer-part-2-did-eventing) | PART 4-5 |
+| 6-7 | [Follow the Money: Part 1--Does USDF Make Money?](https://datadrivendressage.substack.com/p/follow-the-money-part-1-does-usdf)<br>[Follow the Money: Part 2--Does USEF Make Money?](https://datadrivendressage.substack.com/p/follow-the-money-part-2-does-usef) | PART 6-7 |
+| 8 | [Follow the Money: Part 3--How Big a Hit Could the MER Be?](https://datadrivendressage.substack.com/p/follow-the-money-part-3-how-big-a) | PART 8 |
 
 Files:
 - `mer_parts4_8_public.do`: the Stata code for all five posts, one PART per post
