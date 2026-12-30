@@ -213,12 +213,11 @@ list org season idx if inrange(season, 2021, 2024), noobs sepby(org)
 /******************************************************************************
   E5  BY LEVEL: PRELIMINARY AND UP vs BEGINNER NOVICE-TRAINING
   xwalk_eventing_divisions.csv: one row per division at each national horse
-  trial on USEA's public results pages (event pages 15000-19200, June 2012 to
+  trial on USEA's public results pages (June 2012 to
   2026), FEI divisions included but grouped out below. Counts only, no names:
   starters (as printed), n_listed (competitors listed), rf_xc (rider falls on
   cross-country), xc_nc (did not finish cross-country), mr_xc (MR on
-  cross-country; meaning unclear, not used). Scraper and parser are in the
-  post's python folder.
+  cross-country; meaning unclear, not used).
   The MER covers Preliminary, Intermediate and Advanced. Modified is shown
   on its own; Starter, "Other" and FEI divisions are left out.
 ******************************************************************************/
